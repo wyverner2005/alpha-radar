@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.1">
+  <link rel="stylesheet" href="./styles.css?v=1.2">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -29,10 +29,10 @@
 
         <div class="cross-links" aria-label="生態系快捷連結">
           <a class="ext-link" href="https://wyverner2005.github.io/market-radar/" target="_blank" rel="noopener" title="前往 Market Radar 板塊輪動與量化數據">
-            <span>Market Radar</span><span aria-hidden="true">↗</span>
+            <span class="ar-link-full">Market Radar</span><span class="ar-link-short">板塊</span><span aria-hidden="true">↗</span>
           </a>
           <a class="ext-link" href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener" title="前往 RS Scanner 技術掃描器">
-            <span>RS Scanner</span><span aria-hidden="true">↗</span>
+            <span class="ar-link-full">RS Scanner</span><span class="ar-link-short">RS</span><span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -50,7 +50,7 @@
         <div class="search-wrap" title="全域搜尋代號、公司、題材或來源 (按 / 聚焦)">
           <input type="search" id="globalSearch" placeholder="搜尋 7765 / 資安 / 來源..." autocomplete="off">
         </div>
-        <select id="dateSelect" class="date-select" title="切換每日報告歷史日期" aria-label="報告日期"></select>
+        <div class="ar-date-nav"><button class="icon-btn" id="datePrev" aria-label="前一份簡報" title="前一份簡報" disabled>‹</button><select id="dateSelect" class="date-select" title="切換每日報告歷史日期" aria-label="報告日期"></select><button class="icon-btn" id="dateNext" aria-label="下一份簡報" title="下一份簡報" disabled>›</button></div>
         <button class="icon-btn" id="favFilterBtn" title="只顯示收藏標的">★ <span id="favCount">0</span></button>
         <button class="icon-btn" id="settingsBtn" title="K線、均線、突兀量與介面設定">⚙ <span class="hide-sm">設定</span></button>
         <button class="icon-btn" id="themeToggleBtn" title="只切換 K 線配色（網站維持深色）" aria-pressed="false">K線：深色</button>
@@ -103,6 +103,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./kline-engine.js"></script>
-  <script src="./app.js?v=1.1"></script>
+  <script src="./app.js?v=1.2"></script>
 </body>
 </html>
