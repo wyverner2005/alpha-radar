@@ -11,7 +11,7 @@
 window.AlphaKlineV2 = (function () {
   "use strict";
 
-  const DATA_BASE = "../data";
+  const DATA_BASE = "./data";
   const MR_CHARTS_BASE = "https://wyverner2005.github.io/market-radar/data/charts";
   const DEFAULT_STOCK_PROXY = "https://rs-stock-proxy.wyverner2005.workers.dev";
   const LIVE_TTL_MS = 120000;

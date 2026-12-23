@@ -144,13 +144,13 @@
 
   async function fetchAllData() {
     const [manifest, brief, opps, narratives, research, sources, history] = await Promise.all([
-      fetch("./data/manifest.json").then((r) => r.json()),
-      fetch("./data/brief_latest.json").then((r) => r.json()),
-      fetch("./data/opportunities.json").then((r) => r.json()),
-      fetch("./data/narratives.json").then((r) => r.json()),
-      fetch("./data/research.json").then((r) => r.json()),
-      fetch("./data/sources.json").then((r) => r.json()),
-      fetch("./data/history.json").then((r) => r.json()),
+      fetch("../data/manifest.json").then((r) => r.json()),
+      fetch("../data/brief_latest.json").then((r) => r.json()),
+      fetch("../data/opportunities.json").then((r) => r.json()),
+      fetch("../data/narratives.json").then((r) => r.json()),
+      fetch("../data/research.json").then((r) => r.json()),
+      fetch("../data/sources.json").then((r) => r.json()),
+      fetch("../data/history.json").then((r) => r.json()),
     ]);
     state.data.manifest = manifest;
     state.data.brief = brief;
@@ -193,7 +193,7 @@
     const request = ++dateRequest;
     try {
       const path = dateStr === state.data.manifest?.latest_brief_date
-        ? "./data/brief_latest.json" : `./data/briefs/${encodeURIComponent(dateStr)}.json`;
+        ? "../data/brief_latest.json" : `../data/briefs/${encodeURIComponent(dateStr)}.json`;
       const r = await fetch(path);
       if (!r.ok) throw new Error("找不到該日期報告");
       const brief = await r.json();

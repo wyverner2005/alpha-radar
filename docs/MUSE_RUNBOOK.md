@@ -108,8 +108,8 @@ python3 scripts/ingest_manual.py \
 1. **新版每日 21:00 完整指令**：見 [`docs/prompt_muse_v2_2100.md`](./prompt_muse_v2_2100.md)。
 2. **選題與文字覆寫（選填）**：若想覆寫當日 V2 標題、精選故事或精讀圖解，只需將 JSON 存於 `inbox/incoming/YYYY-MM-DD_editorial_v2.json`；未提供時由 `scripts/brief_v2_builder.py` 自動依當日真實收件資料生成。
 3. **跨日研究假設追蹤**：在 [`config/research_hypotheses.json`](../config/research_hypotheses.json) 新增或更新假設；所有 K 線多頭排列、突兀量與法人買賣超條件皆由 Python 每日自動計算並寫入 SQLite `research_hypotheses`。
-4. **雙軌預覽與安全驗證**：
-   - 現行正式版：`https://wyverner2005.github.io/alpha-radar/`
-   - V2 預覽版：`https://wyverner2005.github.io/alpha-radar/v2/`
-   - 兩者共用 `site/data/`，確認 V2 體驗滿意後再切換為預設首頁。
+4. **正式版與歸檔備份網址**：
+   - V2 正式版（主網址）：`https://wyverner2005.github.io/alpha-radar/`（`/v2/` 自動導轉回主網址）
+   - V1.2 歸檔備份：`https://wyverner2005.github.io/alpha-radar/v1/`
+   - 兩者共用 `site/data/`，每日更新只需維護資料 JSON，無需修改前端模板。
 

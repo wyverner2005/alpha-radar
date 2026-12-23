@@ -159,7 +159,7 @@ window.AlphaKline = (function () {
     if (m !== "tw" && m !== "us") return {};
     if (chartCache[m]) return chartCache[m];
     try {
-      const r = await fetch(`./data/charts/${m}_candidates.json`);
+      const r = await fetch(`../data/charts/${m}_candidates.json`);
       if (r.ok) {
         chartCache[m] = await r.json();
         return chartCache[m];

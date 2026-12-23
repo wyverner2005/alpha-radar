@@ -2,14 +2,14 @@
 <html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alpha Radar｜市場情報雷達</title>
-  <meta name="description" content="Alpha Radar — 跨市場情報研究、概念敘事追蹤、偏好走勢辨識與雙週期 K 線研究平台。">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9AD58' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cline x1='12' y1='12' x2='18.8' y2='5.2'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alpha Radar｜私人金融研究晚報</title>
+  <meta name="description" content="Alpha Radar V2 — 每天晚上五分鐘的私人金融研究晚報：跨來源市場故事、概念圖解精讀、X 社群查證分離、AI 資金輪動提醒、延遲載入雙週期 K 線與跨日研究追蹤。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3B66B' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cline x1='12' y1='12' x2='18.8' y2='5.2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.2">
+  <link rel="stylesheet" href="./styles.css?v=2.4">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -24,7 +24,8 @@
             </svg>
           </span>
           <span class="brand-name">Alpha Radar</span>
-          <span class="brand-sub">市場情報雷達</span>
+          <span class="v2-preview-tag">V2</span>
+          <span class="brand-sub">私人研究晚報</span>
         </button>
 
         <div class="cross-links" aria-label="生態系快捷連結">
@@ -33,6 +34,9 @@
           </a>
           <a class="ext-link" href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener" title="前往 RS Scanner 技術掃描器">
             <span class="ar-link-full">RS Scanner</span><span class="ar-link-short">RS</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="ext-link" href="./v1/" title="檢視已歸檔的 V1.2 經典版">
+            <span class="ar-link-full">V1.2 歸檔</span><span class="ar-link-short">V1.2</span>
           </a>
         </div>
       </div>
@@ -50,30 +54,30 @@
         <div class="search-wrap" title="全域搜尋代號、公司、題材或來源 (按 / 聚焦)">
           <input type="search" id="globalSearch" placeholder="搜尋 7765 / 資安 / 來源..." autocomplete="off">
         </div>
-        <div class="ar-date-nav"><button class="icon-btn" id="datePrev" aria-label="前一份簡報" title="前一份簡報" disabled>‹</button><select id="dateSelect" class="date-select" title="切換每日報告歷史日期" aria-label="報告日期"></select><button class="icon-btn" id="dateNext" aria-label="下一份簡報" title="下一份簡報" disabled>›</button></div>
         <button class="icon-btn" id="favFilterBtn" title="只顯示收藏標的">★ <span id="favCount">0</span></button>
         <button class="icon-btn" id="settingsBtn" title="K線、均線、突兀量與介面設定">⚙ <span class="hide-sm">設定</span></button>
-        <button class="icon-btn" id="themeToggleBtn" title="只切換 K 線配色（網站維持深色）" aria-pressed="false">K線：深色</button>
+        <button class="icon-btn" id="klineThemeBtn" title="只切換 K 線配色（網站維持深色）" aria-pressed="false">K線：深色</button>
       </div>
     </div>
   </header>
 
   <main class="main-shell" id="appRoot">
-    <div class="loading-box">正在載入 Alpha Radar 情報與真實市場行情...</div>
+    <div class="loading-box">正在載入 Alpha Radar 私人研究晚報與真實行情...</div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Alpha Radar｜市場情報雷達</strong> · Data-driven 跨市場研究系統 ·
+        <strong>Alpha Radar V2｜私人金融研究晚報</strong> ·
         <a href="https://wyverner2005.github.io/market-radar/" target="_blank" rel="noopener">Market Radar</a> ·
-        <a href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener">RS Scanner</a>
+        <a href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener">RS Scanner</a> ·
+        <a href="./v1/">V1.2 歸檔版</a>
       </div>
-      <div class="footer-meta" id="footerMeta">資料僅供個人研究參考，不構成投資建議。公開站僅收錄合規整理摘要，不含付費原文或私人憑證。</div>
+      <div class="footer-meta" id="footerMeta">公開站僅收錄合規摘要與原始連結，絕不含付費原文或私人憑證；僅供研究參考。</div>
     </div>
   </footer>
 
-  <!-- K-Line Lightbox Modal (RS Scanner Parity: Dual/Single + Keyboard Left/Right/Esc) -->
+  <!-- K-Line Lightbox Modal (100% V1.2 & RS Scanner Parity: Dual/Single + Keyboard Arrow Nav) -->
   <div class="modal-backdrop" id="lightboxBackdrop" aria-hidden="true">
     <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="雙週期 K 線放大檢視">
       <div class="modal-head">
@@ -89,7 +93,7 @@
     </div>
   </div>
 
-  <!-- General Modal (Settings / Manual Import / AI JSON Import / Source Detail) -->
+  <!-- General Modal (Settings / Watchlist / Detail) -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -102,7 +106,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./kline-engine.js?v=20261223-binance"></script>
-  <script src="./app.js?v=20261223-binance"></script>
+  <script src="./kline-v2.js?v=2.4"></script>
+  <script src="./app-v2.js?v=2.4"></script>
 </body>
 </html>

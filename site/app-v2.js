@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const DATA_BASE = "../data";
+  const DATA_BASE = "./data";
   const LS_PREFS = "alpha_radar_v2_prefs";
   const LS_FAVS = "alpha_radar_favs_v1";
   const LS_STUDY = "alpha_radar_study_v1";
