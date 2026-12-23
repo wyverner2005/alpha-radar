@@ -184,34 +184,112 @@ window.AlphaKline = (function () {
     return null;
   }
 
-  async function fetchBinanceKlines(apiSymbol, tf) {
-    const cacheKey = `CRYPTO:${apiSymbol}:${tf}`;
-    if (chartCache.live.has(cacheKey)) return chartCache.live.get(cacheKey);
-    const urls = [
-      `https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(apiSymbol)}&interval=${tf}&limit=220`,
-      `https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(apiSymbol)}&interval=${tf}&limit=220`,
-    ];
-    for (const url of urls) {
+  // Only query explicit Binance trading pairs. HYPE is a verified Hyperliquid
+  // USD-M contract; other social-intelligence tickers are not assumed listed.
+  function resolveBinancePair(item) {
+    const raw = String(item.api_symbol || item.symbol || "").trim().toUpperCase()
+      .replace(/^BINANCE:/, "").replace(/\.P$/, "");
+    const display = String(item.tv_symbol || item.symbol || "").toUpperCase();
+    if (raw === "HYPE") return { symbol: "HYPEUSDT", futures: true };
+    if (!/^[A-Z0-9]{2,30}(USDT|USDC|FDUSD|BTC|ETH|BNB)$/.test(raw)) return null;
+    return { symbol: raw, futures: display.endsWith(".P") || /永續/.test(item.company_name || "") };
+  }
+
+  const binancePending = new Map();
+  const binanceQueue = [];
+  const binanceInvalid = new Map();
+  let binanceActive = 0;
+  let binancePauseUntil = 0;
+  const BINANCE_TTL = 120000;
+
+  function pumpBinance() {
+    while (binanceActive < 2 && binanceQueue.length) {
+      const job = binanceQueue.shift();
+      binanceActive++;
+      Promise.resolve().then(job.run).then(job.resolve, job.reject).finally(() => {
+        binanceActive--;
+        pumpBinance();
+      });
+    }
+  }
+
+  function queueBinance(run) {
+    return new Promise((resolve, reject) => {
+      binanceQueue.push({ run, resolve, reject });
+      pumpBinance();
+    });
+  }
+
+  async function binanceJson(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const resp = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      if ([418, 429].includes(resp.status)) {
+        const header = resp.headers.get("Retry-After");
+        const wait = Number(header) > 0 ? Number(header) * 1000 : Date.parse(header || "") - Date.now();
+        binancePauseUntil = Math.max(binancePauseUntil, Date.now() + Math.max(60000, wait || 0));
+        throw new Error("Binance 限流，稍後重試");
+      }
+      if ([403, 451].includes(resp.status)) throw new Error("Binance 存取受限 HTTP " + resp.status);
+      const raw = await resp.json();
+      if (!resp.ok) {
+        if (raw && raw.code === -1121) {
+          const err = new Error("Binance 無此交易對"); err.invalid = true; throw err;
+        }
+        throw new Error("Binance HTTP " + resp.status);
+      }
+      return raw;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("Binance 連線逾時");
+      if (e.name === "TypeError") throw new Error("Binance 網路／CORS 連線失敗");
+      throw e;
+    } finally { clearTimeout(timer); }
+  }
+
+  function binanceCacheKey(pair, tf) {
+    return `CRYPTO:${pair.futures ? "FUT" : "SPOT"}:${pair.symbol}:${tf}`;
+  }
+
+  function getBinanceSnapshot(item, tf) {
+    const pair = resolveBinancePair(item);
+    return pair ? chartCache.live.get(binanceCacheKey(pair, tf)) : null;
+  }
+
+  async function fetchBinanceKlines(pair, tf) {
+    const cacheKey = binanceCacheKey(pair, tf);
+    const cached = chartCache.live.get(cacheKey);
+    if (cached && Date.now() - cached.fetchedAt < BINANCE_TTL) return cached;
+    if (binancePending.has(cacheKey)) return binancePending.get(cacheKey);
+    const source = pair.futures ? "Binance 永續" : "Binance 現貨";
+    const pairKey = source + ":" + pair.symbol;
+    const fail = (error, retryable = true) => cached
+      ? { ...cached, stale: true, error, retryable }
+      : { candles: [], source, error, retryable };
+    const promise = queueBinance(async () => {
+      if ((binanceInvalid.get(pairKey) || 0) > Date.now()) return fail("Binance 無此交易對", false);
+      if (Date.now() < binancePauseUntil) return fail("Binance 限流，稍後重試");
+      // Never silently substitute spot candles for a perpetual contract.
+      const base = pair.futures ? "https://fapi.binance.com/fapi/v1/klines" : "https://api.binance.com/api/v3/klines";
       try {
-        const resp = await fetch(url);
-        if (!resp.ok) continue;
-        const raw = await resp.json();
-        if (!Array.isArray(raw) || raw.length < 5) continue;
-        const candles = raw.map((k) => ({
-          time: Number(k[0]),
-          open: parseFloat(k[1]),
-          high: parseFloat(k[2]),
-          low: parseFloat(k[3]),
-          close: parseFloat(k[4]),
-          volume: parseFloat(k[5]),
-          quoteVolume: parseFloat(k[7]),
+        const raw = await binanceJson(`${base}?symbol=${encodeURIComponent(pair.symbol)}&interval=${encodeURIComponent(tf)}&limit=220`);
+        if (!Array.isArray(raw) || raw.length < 5) return fail("Binance 此週期資料不足");
+        const candles = raw.map(k => ({
+          time: Number(k[0]), open: Number(k[1]), high: Number(k[2]),
+          low: Number(k[3]), close: Number(k[4]), volume: Number(k[5]), quoteVolume: Number(k[7]),
         }));
-        const res = { candles, source: "Binance Live", error: null };
+        if (candles.some(c => !Object.values(c).every(Number.isFinite) || c.time <= 0 || c.high < c.low))
+          return fail("Binance 行情格式異常");
+        const res = { candles, source, error: null, fetchedAt: Date.now() };
         chartCache.live.set(cacheKey, res);
         return res;
-      } catch (_) {}
-    }
-    return { candles: [], source: "Binance", error: "無法連線 Binance API（不補假 K 線）" };
+      } catch (e) {
+        if (e.invalid) binanceInvalid.set(pairKey, Date.now() + 300000);
+        return fail(e.message || "Binance 行情取得失敗", !e.invalid);
+      }
+    });
+    binancePending.set(cacheKey, promise);
+    try { return await promise; } finally { binancePending.delete(cacheKey); }
   }
 
   async function fetchStockProxyKlines(yahooSymbol, tf, proxyBase) {
@@ -245,8 +323,9 @@ window.AlphaKline = (function () {
 
   async function loadCandles(item, tf, prefs) {
     if (item.market === "CRYPTO") {
-      const apiSym = item.api_symbol || String(item.symbol || "").replace(/\.P$/i, "");
-      return fetchBinanceKlines(apiSym, tf);
+      const pair = resolveBinancePair(item);
+      if (!pair) return { candles: [], source: "Binance", error: "尚未確認 Binance 交易對", retryable: false };
+      return fetchBinanceKlines(pair, tf);
     }
 
     // 1. Pre-cached candidate JSON in Alpha Radar site/data/charts/
@@ -287,7 +366,7 @@ window.AlphaKline = (function () {
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(180, Math.floor(rect.width));
     const height = Math.max(150, Math.floor(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, width < 600 ? 1.5 : 2);
 
     if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
       canvas.width = Math.floor(width * dpr);
@@ -295,6 +374,7 @@ window.AlphaKline = (function () {
     }
 
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Exact RS Scanner V2 Dark & Cream palettes
@@ -350,7 +430,8 @@ window.AlphaKline = (function () {
       ctx.fillStyle = pal.text;
       ctx.font = '600 12.5px "Noto Sans TC", Inter, sans-serif';
       ctx.textAlign = "center";
-      ctx.fillText(payload?.error || `${item.symbol} ${tf.toUpperCase()} 資料缺失（不以假資料補齊）`, width / 2, height / 2);
+      ctx.fillText(payload?.error || `${item.symbol} ${tf.toUpperCase()} 資料缺失（不以假資料補齊）`, width / 2, height / 2, width - 20);
+      if (payload?.retryable) ctx.fillText("點一下重試", width / 2, height / 2 + 22);
       return;
     }
 
@@ -615,6 +696,13 @@ window.AlphaKline = (function () {
     ctx.textBaseline = "middle";
     ctx.fillText(volLabel, volX + 5, volY + 9);
     ctx.restore();
+    if (payload.stale || payload.refreshing) {
+      const stamp = new Date(payload.fetchedAt).toLocaleString("zh-TW", { hour12: false });
+      ctx.fillStyle = isCream ? "#854d0e" : "#fde68a";
+      ctx.font = '600 10px "Noto Sans TC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillText(`${payload.refreshing ? "更新中" : "更新失敗"}・上次行情 ${stamp}`, 8, height - 22, width - 16);
+    }
   }
 
   function bindCanvas(canvas) {
@@ -647,10 +735,17 @@ window.AlphaKline = (function () {
       canvas.style.cursor = "grabbing";
     });
 
-    window.addEventListener("mouseup", () => {
+    canvas.addEventListener("mouseup", () => {
       if (!dragging) return;
       dragging = false;
       canvas.style.cursor = "crosshair";
+    });
+
+    canvas.addEventListener("click", (e) => {
+      const st = canvas._chartCtx;
+      if (!st?.payload?.retryable || canvas._mounting) return;
+      e.stopPropagation();
+      mountCanvas(canvas, st.item, st.tf, st.prefs);
     });
 
     canvas.addEventListener("mouseleave", () => {
@@ -674,9 +769,18 @@ window.AlphaKline = (function () {
   }
 
   async function mountCanvas(canvas, item, tf, prefs) {
+    if (canvas._mounting || !canvas.isConnected) return;
+    canvas._mounting = true;
     bindCanvas(canvas);
-    const payload = await loadCandles(item, tf, prefs);
-    drawChart(canvas, payload, item, tf, prefs, -1);
+    try {
+      if (item.market === "CRYPTO") {
+        const snapshot = getBinanceSnapshot(item, tf);
+        if (snapshot) drawChart(canvas, { ...snapshot, refreshing: Date.now() - snapshot.fetchedAt >= BINANCE_TTL }, item, tf, prefs);
+        else drawChart(canvas, { candles: [], error: `載入 ${item.symbol} ${tf.toUpperCase()} 中…` }, item, tf, prefs);
+      }
+      const payload = await loadCandles(item, tf, prefs);
+      if (canvas.isConnected) drawChart(canvas, payload, item, tf, prefs, -1);
+    } finally { canvas._mounting = false; }
   }
 
   function redrawAllVisible(prefs) {

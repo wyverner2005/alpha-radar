@@ -1110,10 +1110,10 @@
       </div>
     `;
 
-    for (const tf of tfs) {
+    await Promise.all(tfs.map(tf => {
       const canvas = body.querySelector(`canvas[data-lb-tf="${tf}"]`);
-      if (canvas) await window.AlphaKline.mountCanvas(canvas, item, tf, state.prefs);
-    }
+      return canvas ? window.AlphaKline.mountCanvas(canvas, item, tf, state.prefs) : null;
+    }));
   }
 
   // ================= Modals: Settings, Manual Paste, AI JSON Import =================
