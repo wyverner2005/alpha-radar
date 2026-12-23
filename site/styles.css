@@ -90,25 +90,25 @@ html, body {
 .topbar-inner {
   max-width: 1840px;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 7px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .brand-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: transparent;
   border: 0;
   color: #f8fafc;
@@ -117,9 +117,9 @@ html, body {
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
   background: linear-gradient(135deg, #1e3a6d, #2d518f);
   border: 1px solid rgba(217, 173, 88, 0.45);
   color: #f4d38c;
@@ -130,58 +130,60 @@ html, body {
 .brand-name {
   font-family: "Inter", var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14.5px;
   letter-spacing: -0.02em;
 }
 
 .brand-sub {
-  font-size: 11.5px;
+  font-size: 11px;
   color: #94a3b8;
   border-left: 1px solid rgba(255,255,255,0.16);
-  padding-left: 8px;
+  padding-left: 7px;
 }
 
 .cross-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .ext-link {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: #cbd5e1;
   text-decoration: none;
-  padding: 4px 8px;
+  padding: 4px 7px;
   border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
   transition: all 0.15s;
+  white-space: nowrap;
 }
 .ext-link:hover { color: #f4d38c; border-color: rgba(217, 173, 88, 0.55); background: rgba(217, 173, 88, 0.1); }
 
 .nav-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
+  flex-shrink: 1;
 }
 .nav-tabs::-webkit-scrollbar { display: none; }
 
 .nav-tab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   border: 1px solid transparent;
   background: transparent;
   color: #cbd5e1;
-  padding: 6px 11px;
+  padding: 5px 8px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -189,7 +191,7 @@ html, body {
 }
 .nav-tab .tab-num {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: #8aa0c4;
 }
 .nav-tab:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
@@ -203,18 +205,18 @@ html, body {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .search-wrap input {
-  width: 175px;
+  width: 148px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #f8fafc;
   border-radius: 8px;
-  padding: 5px 10px;
-  font-size: 12.5px;
+  padding: 5px 9px;
+  font-size: 12px;
   outline: none;
 }
 .search-wrap input::placeholder { color: #94a3b8; }
@@ -225,11 +227,12 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #e2e8f0;
   border-radius: 8px;
-  padding: 5px 9px;
-  font-size: 12px;
+  padding: 5px 8px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   font-family: var(--font-sans);
+  white-space: nowrap;
 }
 .date-select option { background: #142647; color: #f8fafc; }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
