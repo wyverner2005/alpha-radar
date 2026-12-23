@@ -301,7 +301,10 @@ window.AlphaKlineV2 = (function () {
     if (!canvas) return;
     const isCream = prefs.chartTheme === "cream";
     const slot = canvas.parentElement;
-    if (slot) slot.classList.toggle("cream", isCream);
+    if (slot) {
+      slot.classList.toggle("cream", isCream);
+      slot.classList.toggle("cream-chart", isCream);
+    }
 
     const viewState = canvas._viewState || { visibleBars: 92, panOffset: 0 };
     canvas._viewState = viewState;
@@ -503,7 +506,7 @@ window.AlphaKlineV2 = (function () {
   async function mountSlot(slotEl, item, tf, prefs, force = false) {
     if (!slotEl) return;
     const canvas = slotEl.querySelector("canvas");
-    const statusChip = slotEl.querySelector(".kline-status-chip");
+    const statusChip = slotEl.querySelector(".kline-status-chip, .kline-tf-badge");
     const prevErr = slotEl.querySelector(".kline-error-box");
     if (prevErr) prevErr.remove();
 
@@ -516,7 +519,7 @@ window.AlphaKlineV2 = (function () {
         box.className = "kline-error-box";
         box.innerHTML = `
           <div><strong>${item.symbol} ${tf.toUpperCase()}</strong>：${payload.error || "資料缺失（不補假 K 線）"}</div>
-          ${payload.retryable ? `<button class="v2-btn v2-btn-sm" type="button">↻ 重新載入此圖</button>` : ""}
+          ${payload.retryable ? `<button class="btn btn-sm" type="button">↻ 重新載入此圖</button>` : ""}
         `;
         const btn = box.querySelector("button");
         if (btn) btn.onclick = () => mountSlot(slotEl, item, tf, prefs, true);
@@ -531,14 +534,14 @@ window.AlphaKlineV2 = (function () {
     } catch (err) {
       const box = document.createElement("div");
       box.className = "kline-error-box";
-      box.innerHTML = `<div>圖表載入例外（已隔離，不影響其他圖表）：${err.message || "未知錯誤"}</div><button class="v2-btn v2-btn-sm" type="button">↻ 重試</button>`;
+      box.innerHTML = `<div>圖表載入例外（已隔離，不影響其他圖表）：${err.message || "未知錯誤"}</div><button class="btn btn-sm" type="button">↻ 重試</button>`;
       box.querySelector("button").onclick = () => mountSlot(slotEl, item, tf, prefs, true);
       slotEl.appendChild(box);
     }
   }
 
   function redrawVisible(prefs) {
-    document.querySelectorAll(".kline-slot canvas").forEach((c) => {
+    document.querySelectorAll(".kline-slot canvas, .kline-box canvas").forEach((c) => {
       if (c._chartCtx) {
         c._chartCtx.prefs = prefs;
         drawChart(c, c._chartCtx.payload, c._chartCtx.item, c._chartCtx.tf, prefs, -1);
