@@ -213,7 +213,6 @@
   function setupKlineObserver() {
     if (state.observer) state.observer.disconnect();
     const oppMap = new Map(state.data.opportunities.map((o) => [o.id, o]));
-    const historical = b.brief_date !== (state.data.manifest?.latest_brief_date || b.brief_date);
 
     state.observer = new IntersectionObserver(
       (entries) => {
@@ -290,6 +289,7 @@
   function renderBrief() {
     const b = state.data.brief;
     if (!b) return `<div class="loading-box">尚無每日報告資料</div>`;
+    const historical = b.brief_date !== (state.data.manifest?.latest_brief_date || b.brief_date);
     const oppMap = new Map(state.data.opportunities.map((o) => [o.id, o]));
 
     const stageLabels = [
