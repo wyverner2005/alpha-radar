@@ -138,7 +138,8 @@
       themeBtn.setAttribute("aria-pressed", String(state.prefs.chartTheme === "cream"));
     }
     document.documentElement.style.setProperty("--chart-h", `${state.prefs.chartHeight || 320}px`);
-    document.documentElement.style.setProperty("--wall-cols", String(state.prefs.cardsPerRow || 1));
+    state.prefs.cardsPerRow = 1;
+    document.documentElement.style.setProperty("--wall-cols", "1");
   }
 
   async function fetchAllData() {
@@ -165,6 +166,7 @@
     const dates = manifest.available_brief_dates || [brief.brief_date];
     sel.innerHTML = dates.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
     sel.value = brief.brief_date;
+    syncDateControls();
 
     const fm = document.getElementById("footerMeta");
     if (fm && manifest) {
@@ -172,14 +174,37 @@
     }
   }
 
+  let dateRequest = 0;
+  function syncDateControls() {
+    const dates = [...(state.data.manifest?.available_brief_dates || [])].sort();
+    const current = state.data.brief?.brief_date;
+    const i = dates.indexOf(current);
+    const sel = document.getElementById("dateSelect");
+    if (current) sel.value = current;
+    document.getElementById("datePrev").disabled = i <= 0;
+    document.getElementById("dateNext").disabled = i < 0 || i >= dates.length - 1;
+  }
+  function stepBriefDate(step) {
+    const dates = [...(state.data.manifest?.available_brief_dates || [])].sort();
+    const i = dates.indexOf(state.data.brief?.brief_date) + step;
+    if (i >= 0 && i < dates.length) switchBriefDate(dates[i]);
+  }
   async function switchBriefDate(dateStr) {
+    const request = ++dateRequest;
     try {
-      const r = await fetch(`./data/briefs/${encodeURIComponent(dateStr)}.json`);
+      const path = dateStr === state.data.manifest?.latest_brief_date
+        ? "./data/brief_latest.json" : `./data/briefs/${encodeURIComponent(dateStr)}.json`;
+      const r = await fetch(path);
       if (!r.ok) throw new Error("找不到該日期報告");
-      state.data.brief = await r.json();
-      if (state.tab === "brief") render();
-      toast(`已切換至 ${dateStr} 每日市場五分鐘`);
+      const brief = await r.json();
+      if (request !== dateRequest) return;
+      state.data.brief = brief;
+      syncDateControls();
+      if (state.tab === "brief") { render(); window.scrollTo(0,0); }
+      else switchTab("brief");
     } catch (_) {
+      if (request !== dateRequest) return;
+      syncDateControls();
       toast(`尚無 ${dateStr} 的歷史報告`);
     }
   }
@@ -188,6 +213,7 @@
   function setupKlineObserver() {
     if (state.observer) state.observer.disconnect();
     const oppMap = new Map(state.data.opportunities.map((o) => [o.id, o]));
+    const historical = b.brief_date !== (state.data.manifest?.latest_brief_date || b.brief_date);
 
     state.observer = new IntersectionObserver(
       (entries) => {
@@ -226,6 +252,40 @@
     `;
   }
 
+  function isNumeric(v) { return v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v)); }
+  function valueText(v, suffix = "") { return isNumeric(v) ? esc(v) + suffix : "—"; }
+  function signedText(v, suffix = "") { return isNumeric(v) ? (Number(v) > 0 ? "+" : "") + esc(v) + suffix : "—"; }
+  function meter(v, cls) {
+    if (!isNumeric(v)) return '<span class="ar-meter unavailable" aria-label="無資料"></span>';
+    return `<span class="ar-meter ${cls}" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,Number(v)))}%"></i></span>`;
+  }
+  function renderThemeOverview(list, archive = false) {
+    if (!list.length) return "";
+    const rows = [...list].sort((a,b) => (isNumeric(b.quant_metrics?.rs_delta_5d) ? Number(b.quant_metrics.rs_delta_5d) : -Infinity) - (isNumeric(a.quant_metrics?.rs_delta_5d) ? Number(a.quant_metrics.rs_delta_5d) : -Infinity));
+    const maxDelta = Math.max(1,...rows.map(n => isNumeric(n.quant_metrics?.rs_delta_5d) ? Math.abs(Number(n.quant_metrics.rs_delta_5d)) : 0));
+    const stage = {emerging:"萌芽",accelerating:"加速",leading:"領先",broadening:"擴散",cooling:"降溫"};
+    return `<section class="section-block ar-overview"><div class="section-header"><h2 class="section-title">族群動能量表</h2><span class="muted ar-small">按 5 日 RS 變化排序 · 點題材看圖牆</span></div>
+      <div class="data-table-wrap"><table class="data-table ar-theme-table"><thead><tr><th>題材／階段</th><th>RS 均值</th><th>5日 RS Δ</th><th>站上 50MA</th><th>成交額占比 Δ</th></tr></thead><tbody>
+      ${rows.map(n => { const q=n.quant_metrics||{}, d=Number(q.rs_delta_5d), valid=isNumeric(q.rs_delta_5d);
+        return `<tr><td><button class="ar-theme-link" data-open-theme="${esc(n.name)}">${esc(n.name)}</button><span class="ar-small muted">${esc(stage[n.heat_stage]||n.heat_stage||"—")}</span></td>
+        <td><div class="ar-value">${valueText(q.avg_rs)}</div>${meter(q.avg_rs,"rs")}</td>
+        <td><div class="ar-value ${valid && d>0?"pos":valid&&d<0?"neg":""}">${signedText(q.rs_delta_5d)}</div><div class="ar-delta">${valid?`<i class="${d<0?"down":"up"}" style="width:${Math.abs(d)/maxDelta*50}%;${d<0?"right":"left"}:50%"></i>`:""}</div></td>
+        <td><div class="ar-value">${valueText(q.breadth_above_50ma_pct,"%")}</div>${meter(q.breadth_above_50ma_pct,"breadth")}</td>
+        <td class="mono ${Number(q.turnover_share_delta_5d)>0?"pos":Number(q.turnover_share_delta_5d)<0?"neg":""}">${signedText(q.turnover_share_delta_5d,"%")}</td></tr>`;
+      }).join("")}</tbody></table></div>
+      <div class="muted ar-small ar-footnote">成交額占比變化不是實際淨資金流；無資料以「—」呈現。5日 RS 條長按本表最大絕對變化縮放。</div></section>`;
+  }
+  function renderStockMeters(o) {
+    const tags = o.source_tags || [], demo = tags.filter(s=>s.is_demo===true).length, actual = tags.filter(s=>s.is_demo===false).length;
+    const d = o.trend_metrics?.dist_ma30_pct, threshold=state.data.trendConfig?.stage_thresholds?.overextended_ma30_pct, over=isNumeric(d)&&isNumeric(threshold)&&Number(d)>Number(threshold);
+    const intelNote = demo ? `含 ${demo} 則展示樣本 · ${actual} 則非展示` : tags.length ? `${tags.length} 則來源明細` : "無來源明細";
+    return `<div class="ar-stock-meters">
+      <div class="ar-score"><span class="ar-small muted">偏好走勢 /100</span><div class="ar-value">${valueText(o.trend_score)}</div>${meter(o.trend_score,"trend")}</div>
+      <div class="ar-score"><span class="ar-small muted">RS /100</span><div class="ar-value">${valueText(o.rs)} <small class="${Number(o.rs_d20)>0?"pos":Number(o.rs_d20)<0?"neg":"muted"}">${isNumeric(o.rs_d20)?signedText(o.rs_d20):""}</small></div>${meter(o.rs,"rs")}</div>
+      <div class="ar-score"><span class="ar-small muted">情報強度 /100</span><div class="ar-value">${valueText(o.intel_strength)}</div>${meter(o.intel_strength,demo?"demo":"intel")}<span class="ar-small ${demo?"warn":"muted"}">${esc(intelNote)}</span></div>
+      <div class="ar-score"><span class="ar-small muted">MA30 乖離</span><div class="ar-value ${over?"warn":""}">${signedText(d,"%")}</div><span class="ar-small ${over?"warn":"muted"}">${over?"超過設定門檻":isNumeric(d)?"結構距離":"無資料"}</span></div>
+      </div>`;
+  }
   // ================= 01｜Daily Brief 市場五分鐘 =================
   function renderBrief() {
     const b = state.data.brief;
@@ -250,15 +310,15 @@
       <div class="editorial-container">
         <section class="brief-hero">
           <div class="hero-eyebrow">
-            <span class="eyebrow-tag">每日市場五分鐘 · ${esc(b.brief_date)}</span>
+            <span class="eyebrow-tag">每日市場五分鐘 · ${esc(b.brief_date)} · ${historical ? "歷史快照" : "最新簡報"}</span>
             <span class="mono" style="font-size:11.5px;">更新時間 ${esc(b.generated_at)} ${b.is_demo_enriched ? " · 含展示測試情報樣本" : ""}</span>
           </div>
           <h1 class="hero-headline">${esc(b.headline)}</h1>
-          <p class="hero-summary">${esc(b.summary_paragraph)}</p>
+          <details class="ar-details hero-details"><summary>展開完整市場摘要</summary><p class="hero-summary">${esc(b.summary_paragraph)}</p></details>
           <div class="hero-actions">
             <button class="hero-btn" id="copyBriefBtn">📋 複製市場五分鐘全文</button>
             <button class="hero-btn" id="copyTvBriefBtn">📈 複製今日觀察 TradingView 清單</button>
-            <button class="hero-btn hero-primary" data-goto-tab="wall">🔍 進入機會圖牆 (${state.data.opportunities.length} 檔)</button>
+            <button class="hero-btn hero-primary" data-goto-tab="wall">${historical ? "前往最新機會圖牆" : "進入機會圖牆"} (${state.data.opportunities.length} 檔) →</button>
           </div>
         </section>
 
@@ -286,7 +346,7 @@
                     <span class="market-pill ${pillCls}">${label}</span>
                     <strong style="font-size:12.5px;">${esc(e.status || "--")}</strong>
                   </div>
-                  <p style="margin:0 0 8px;font-size:13.5px;">${esc(e.summary || "")}</p>
+                  <details class="ar-details"><summary>市場說明</summary><p style="margin:0 0 8px;font-size:13.5px;">${esc(e.summary || "")}</p></details>
                   <div class="mono muted" style="font-size:11.5px;">${esc(e.metrics || "")}</div>
                 </article>
               `;
@@ -294,10 +354,11 @@
           </div>
         </section>
 
-        <section class="section-block">
-          <div class="section-header">
+        ${historical ? "" : renderThemeOverview(state.data.narratives)}
+        <details class="section-block ar-details ar-stage-details">
+          <summary>市場敘事階段</summary><div class="section-header">
             <h2 class="section-title">正在形成的市場敘事</h2>
-            <span class="muted" style="font-size:12.5px;">點擊任一題材直接展開相關個股雙週期圖牆</span>
+            <span class="muted" style="font-size:12.5px;">點擊題材前往最新相關個股圖牆</span>
           </div>
           <div class="narrative-stages">
             ${stageLabels.map(([key, title]) => {
@@ -315,15 +376,17 @@
               `;
             }).join("")}
           </div>
-        </section>
+        </details>
 
         <section class="section-block">
           <div class="section-header">
-            <h2 class="section-title">今日優先觀察</h2>
-            <button class="btn btn-sm" data-goto-tab="wall">前往完整機會圖牆 →</button>
+            <h2 class="section-title">${historical ? "當日優先觀察快照" : "今日優先觀察"}</h2>
+            <button class="btn btn-sm" data-goto-tab="wall">前往${historical ? "最新" : "完整"}機會圖牆 →</button>
           </div>
+          ${historical ? `<p class="muted ar-small">只顯示保存於當日簡報的快照；未封存歷史雙週期 K 線，不以最新圖表代替。</p>` : ""}
           <div class="wall-grid" style="--wall-cols: 1;">
             ${(b.priority_watch || []).map((pw) => {
+              if (historical) return `<article class="soft-card ar-archive-row"><strong>${esc(pw.symbol)} ${esc(pw.company_name)}</strong><span>${esc(pw.trend_stage || "—")}</span><span>走勢 ${valueText(pw.trend_score)} · RS ${valueText(pw.rs)}</span><details class="ar-details"><summary>當日關注理由</summary><p>${esc(pw.why_today)}</p></details></article>`;
               const full = oppMap.get(pw.id);
               if (!full) return "";
               return renderOppCard(full, true);
@@ -331,7 +394,7 @@
           </div>
         </section>
 
-        <section class="section-block">
+        <details class="section-block ar-details ar-stage-details"><summary>展開多空觀點</summary>
           <div class="section-header">
             <h2 class="section-title">多空觀點</h2>
           </div>
@@ -353,7 +416,7 @@
               `).join("")}
             </div>
           </div>
-        </section>
+        </details>
 
         <section class="section-block dual-col">
           <div class="soft-card">
@@ -444,9 +507,7 @@
           </div>
           <div class="metrics-cluster">
             <span class="stage-badge ${stageBroken ? "broken" : ""}">${esc(o.trend_stage)}</span>
-            <span class="metric-chip trend" title="獨立偏好走勢評分（滿分 100，獨立於 RS）">走勢 ${o.trend_score}</span>
-            <span class="metric-chip rs" title="Market Radar 相對強度與 20 日變化">${esc(rsText)}</span>
-            <span class="metric-chip intel" title="情報來源強度（獨立顯示，不與技術分混算）">情報 ${o.intel_strength}</span>
+
             ${sv ? `<span class="metric-chip" style="color:var(--warn);" title="近期日線突兀量 (vol/prevVol)">${sv}</span>` : ""}
             <a class="btn btn-sm" href="${tvUrl(o.tv_symbol)}" target="_blank" rel="noopener" title="在 TradingView 開啟">TV ↗</a>
           </div>
@@ -465,23 +526,16 @@
         </div>
 
         <!-- Row 3: Why Watch Today -->
-        <div class="why-box">
-          <strong>今日關注：</strong>${esc(o.why_today)}
-        </div>
+        ${renderStockMeters(o)}
 
         <!-- Charts first: price structure before research details -->
         ${renderKlinePairHTML(o)}
+        <details class="ar-details"><summary>今日關注理由</summary><div class="why-box">${esc(o.why_today)}</div></details>
 
         <!-- Row 4: Source Tags (click to expand summary, timestamps, original URL) -->
         ${(o.source_tags || []).length ? `
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            <span class="muted" style="font-size:12px;">情報來源：</span>
-            ${o.source_tags.map((s) => `
-              <button class="tag-pill source-tag" data-expand-src="${esc(o.id)}" title="點擊展開來源摘要、時間戳記與原文連結">
-                ${esc(s.platform)} · ${esc(s.account)} ${s.is_demo ? "[測試]" : ""}
-              </button>
-            `).join("")}
-            <button class="btn btn-sm" data-expand-src="${esc(o.id)}">${activeExp ? "收合來源 ▲" : "展開來源摘要 ▼"}</button>
+            <button class="btn btn-sm" data-expand-src="${esc(o.id)}">${activeExp ? "收合來源" : "情報來源 · "+o.source_tags.length+" 則"} ${activeExp?"▲":"▼"}</button>
           </div>
           ${activeExp ? `
             <div class="source-drawer">
@@ -507,6 +561,7 @@
         ` : ""}
 
         <!-- Row 5 & 6: GPT & Gemini Independent Views + Bull/Bear/Pending (Research Mode) -->
+        ${(o.gpt_view || o.gemini_view || o.bullish_thesis?.length || o.bearish_thesis?.length || o.pending_verifications?.length) ? `<details class="ar-details research-only"><summary>AI 研究 · 多空與待驗證</summary>` : ""}
         ${(o.gpt_view || o.gemini_view) ? `
           <div class="ai-views-grid research-only">
             ${o.gpt_view ? `
@@ -532,6 +587,7 @@
           </div>
         ` : ""}
 
+        ${(o.gpt_view || o.gemini_view || o.bullish_thesis?.length || o.bearish_thesis?.length || o.pending_verifications?.length) ? "</details>" : ""}
         <!-- Row 8: Card Action Bar -->
         <div class="opp-footer">
           <div class="filter-group">
@@ -551,10 +607,11 @@
   function renderWall() {
     const items = getFilteredOpportunities();
     const themes = [...new Set(state.data.narratives.map((n) => n.name))];
-    const stages = ["偏好走勢", "結構升級", "突破後回踩", "趨勢加速", "結構萌芽", "結構破壞"];
+    const stages = ["偏好走勢", "結構升級", "突破後回踩", "趨勢加速", "結構萌芽", "一般整理", "結構破壞"];
 
     return `
-      <div class="wall-heading"><h1>機會圖牆</h1><span class="wall-count">${items.length} 檔符合條件</span></div>
+      <div class="wall-heading"><h1>機會圖牆</h1><span class="wall-count">${items.length} 檔 · 最新資料</span></div>
+      <div class="ar-stage-counts">${stages.map(s=>{const n=items.filter(o=>o.trend_stage===s).length;return `<button class="ar-stage-count ${state.filters.stage===s?"selected":""}" data-stage-count="${esc(s)}" title="篩選${esc(s)}"><span>${esc(s)}</span><strong>${n}</strong>${meter(items.length?n/items.length*100:0,"trend")}</button>`}).join("")}</div>
       <div class="wall-toolbar">
         <div class="filter-group">
           ${["ALL", "TW", "US", "CRYPTO"].map((m) => `
@@ -634,6 +691,7 @@
           <span class="muted" style="font-size:12.5px;">點擊任一題材「展開全族群雙週期圖牆」即可立即掃圖</span>
         </div>
 
+        ${renderThemeOverview(list)}
         <div class="narrative-grid">
           ${list.map((n) => {
             const qm = n.quant_metrics || {};
@@ -1113,12 +1171,8 @@
           <input id="setChartH" type="number" min="180" max="460" step="10" value="${p.chartHeight || 255}">
         </div>
         <div class="form-field">
-          <label>桌面每排卡片數（支援 32 吋 1080p）</label>
-          <select id="setCols">
-            <option value="1" ${p.cardsPerRow === 1 ? "selected" : ""}>1 欄（寬幅精讀）</option>
-            <option value="2" ${p.cardsPerRow === 2 ? "selected" : ""}>2 欄（平衡研究）</option>
-            <option value="3" ${p.cardsPerRow === 3 ? "selected" : ""}>3 欄（快速掃圖）</option>
-          </select>
+          <label>機會圖牆</label>
+          <div class="muted">一排一檔，最多兩張 K 線</div>
         </div>
         <div class="form-field">
           <label>雙週期排列方式</label>
@@ -1167,7 +1221,7 @@
       state.prefs.mult1 = Math.max(1.2, parseFloat(document.getElementById("setMult1").value) || 2.5);
       state.prefs.mult2 = Math.max(state.prefs.mult1 + 0.5, parseFloat(document.getElementById("setMult2").value) || 5.0);
       state.prefs.chartHeight = Math.max(180, Math.min(460, parseInt(document.getElementById("setChartH").value, 10) || 320));
-      state.prefs.cardsPerRow = parseInt(document.getElementById("setCols").value, 10) || 1;
+      state.prefs.cardsPerRow = 1;
       state.prefs.chartLayout = document.getElementById("setLayout").value;
       state.prefs.chartView = document.getElementById("setView").value;
       state.prefs.stockProxyUrl = document.getElementById("setProxy").value.trim() || window.AlphaKline.DEFAULT_STOCK_PROXY;
@@ -1435,6 +1489,7 @@
     }
 
     // Wall filter handlers
+    root.querySelectorAll("[data-stage-count]").forEach(b => b.onclick=()=>{state.filters.stage = state.filters.stage===b.dataset.stageCount?"ALL":b.dataset.stageCount;render();});
     root.querySelectorAll("[data-wall-mkt]").forEach((b) => {
       b.onclick = () => { state.filters.market = b.dataset.wallMkt; render(); };
     });
@@ -1518,6 +1573,8 @@
       render();
     });
 
+    document.getElementById("datePrev").onclick = () => stepBriefDate(-1);
+    document.getElementById("dateNext").onclick = () => stepBriefDate(1);
     document.getElementById("dateSelect").addEventListener("change", (e) => {
       switchBriefDate(e.target.value);
     });
