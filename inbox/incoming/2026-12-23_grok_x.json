@@ -1,0 +1,384 @@
+[
+ {
+  "access_level": "public",
+  "author": "@0xPhoenix77",
+  "evidence": [
+   {
+    "content": "RWA perps: 1% → 18.5% of total perp volume (Jan–Nov 2026, DWF Labs); 62.5% of HIP-3 US stock/index volume outside Wall Street hours (RedStone sample)",
+    "fact_type": "quant_metric",
+    "source": "Author citing DWF Labs & RedStone",
+    "statement": "RWA perps: 1% → 18.5% of total perp volume (Jan–Nov 2026, DWF Labs); 62.5% of HIP-3 US stock/index volume outside Wall Street hours (RedStone sample)",
+    "source_ref": "https://x.com/0xPhoenix77/status/2135710441212928374",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Listed venues: Hyperliquid, TradeXYZ, Ostium, Veranta, Variational, Lighter, Aster, GMX for RWA perps; Ondo, xStocks, Dinari, Coinbase, Robinhood for tokenized stocks",
+    "fact_type": "raw_fact",
+    "source": "Author post",
+    "statement": "Listed venues: Hyperliquid, TradeXYZ, Ostium, Veranta, Variational, Lighter, Aster, GMX for RWA perps; Ondo, xStocks, Dinari, Coinbase, Robinhood for tokenized stocks",
+    "source_ref": "https://x.com/0xPhoenix77/status/2135710441212928374",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Crypto trading expands by bringing TradFi onchain and creating new tradable markets simultaneously",
+    "fact_type": "author_opinion",
+    "source": "Author thesis",
+    "statement": "Crypto trading expands by bringing TradFi onchain and creating new tradable markets simultaneously",
+    "source_ref": "https://x.com/0xPhoenix77/status/2135710441212928374",
+    "as_of": "2026-12-23"
+   }
+  ],
+  "id": "x-2135710441212928374",
+  "published_at": "2026-12-23T12:13:43Z",
+  "related_sources": [],
+  "related_symbols": [
+   {
+    "symbol": "HYPE",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   }
+  ],
+  "reporter_ai": "Grok",
+  "source_platform": "X",
+  "source_type": "social_post",
+  "source_url": "https://x.com/0xPhoenix77/status/2135710441212928374",
+  "summary": "RWA perps grew from 1% of total perp volume in January to 18.5% in November 2026 (DWF Labs). On HIP-3, 62.5% of volume across 14 US stock/index markets occurred outside Wall Street hours (RedStone 28-day sample to Nov 19). Parallel growth in tokenized stocks (Ondo, xStocks, Dinari, Coinbase, Robinhood) and new tradable markets (pre-IPO, compute, collectibles, prediction).",
+  "symbol": "",
+  "themes": [
+   "RWA",
+   "Perp DEX",
+   "Tokenized Stocks",
+   "TradFi Onchain"
+  ],
+  "title": "RWA perps share of total perp volume rose from 1% (Jan) to 18.5% (Nov 2026); after-hours volume dominant on HIP-3",
+  "intelligence_id": "intel_20261223_grok_12928374",
+  "schema_version": "1.0.0",
+  "is_demo": false,
+  "source_account": "@0xPhoenix77",
+  "market": "CRYPTO",
+  "exchange": "",
+  "company_name": "",
+  "sector": [],
+  "sub_industry": [],
+  "tradingview_symbol": "",
+  "bullish_thesis": [],
+  "bearish_thesis": [],
+  "key_claims": [],
+  "catalysts": [],
+  "risks": [],
+  "follow_up_items": [],
+  "confidence": 0,
+  "verification_status": "data_missing",
+  "data_missing_note": "Grok 原始格式缺 schema 欄位，Muse 正規化補空值，未虛構",
+  "collected_at": "2026-12-23T20:48:00+08:00",
+  "retrieved_at": "2026-12-23T20:48:00+08:00",
+  "first_seen_at": "2026-12-23T20:48:00+08:00"
+ },
+ {
+  "access_level": "public",
+  "author": "@_B3trance",
+  "evidence": [
+   {
+    "content": "Polymarket perpetual contracts on GPU hourly rental price; settlement vs Ornn completed-rental index; pUSD cash settle, 0.01% fee, ≤3x leverage",
+    "fact_type": "raw_fact",
+    "source": "Author post describing product",
+    "statement": "Polymarket perpetual contracts on GPU hourly rental price; settlement vs Ornn completed-rental index; pUSD cash settle, 0.01% fee, ≤3x leverage",
+    "source_ref": "https://x.com/_B3trance/status/2135715014216421694",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Provides direct exposure to AI infrastructure demand / GPU supply constraints instead of proxy assets",
+    "fact_type": "author_opinion",
+    "source": "Author analysis",
+    "statement": "Provides direct exposure to AI infrastructure demand / GPU supply constraints instead of proxy assets",
+    "source_ref": "https://x.com/_B3trance/status/2135715014216421694",
+    "as_of": "2026-12-23"
+   }
+  ],
+  "id": "x-2135715014216421694",
+  "published_at": "2026-12-23T12:31:53Z",
+  "related_sources": [],
+  "related_symbols": [],
+  "reporter_ai": "Grok",
+  "source_platform": "X",
+  "source_type": "social_post",
+  "source_url": "https://x.com/_B3trance/status/2135715014216421694",
+  "summary": "Polymarket now offers perpetual contracts on the hourly rental price of high-end NVIDIA GPUs (H100, B200, B300). One contract = one GPU-hour. Settlement against Ornn’s index of completed rentals (actual transactions). Cash-settled in pUSD, 0.01% taker fee, up to 3x leverage, 24/7.",
+  "symbol": "",
+  "themes": [
+   "AI Agent",
+   "DePIN",
+   "Compute Markets",
+   "Perp DEX"
+  ],
+  "title": "Polymarket launches perpetual contracts on NVIDIA H100/B200/B300 GPU hourly rental prices",
+  "intelligence_id": "intel_20261223_grok_16421694",
+  "schema_version": "1.0.0",
+  "is_demo": false,
+  "source_account": "@_B3trance",
+  "market": "CRYPTO",
+  "exchange": "",
+  "company_name": "",
+  "sector": [],
+  "sub_industry": [],
+  "tradingview_symbol": "",
+  "bullish_thesis": [],
+  "bearish_thesis": [],
+  "key_claims": [],
+  "catalysts": [],
+  "risks": [],
+  "follow_up_items": [],
+  "confidence": 0,
+  "verification_status": "data_missing",
+  "data_missing_note": "Grok 原始格式缺 schema 欄位，Muse 正規化補空值，未虛構",
+  "collected_at": "2026-12-23T20:48:00+08:00",
+  "retrieved_at": "2026-12-23T20:48:00+08:00",
+  "first_seen_at": "2026-12-23T20:48:00+08:00"
+ },
+ {
+  "access_level": "public",
+  "author": "@Asymmetry_Fi",
+  "evidence": [
+   {
+    "content": "$1.56B cumulative trading revenue; ~97% buybacks; circulating mcap ~$15.4B at $65; HIP-3 builder OI $4.55B; Assistance Fund + treasuries + ETFs ~97.5M $HYPE",
+    "fact_type": "quant_metric",
+    "source": "Author citing protocol / DefiLlama / public filings",
+    "statement": "$1.56B cumulative trading revenue; ~97% buybacks; circulating mcap ~$15.4B at $65; HIP-3 builder OI $4.55B; Assistance Fund + treasuries + ETFs ~97.5M $HYPE",
+    "source_ref": "https://x.com/Asymmetry_Fi/status/2135410876882493664",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Valuation cheaper than COIN/HOOD/CME; path to $500+ by 2030 requires revenue scale to ~$7.5B and multiple expansion",
+    "fact_type": "author_opinion",
+    "source": "Author long-term thesis",
+    "statement": "Valuation cheaper than COIN/HOOD/CME; path to $500+ by 2030 requires revenue scale to ~$7.5B and multiple expansion",
+    "source_ref": "https://x.com/Asymmetry_Fi/status/2135410876882493664",
+    "as_of": "2026-12-23"
+   }
+  ],
+  "id": "x-2135410876882493664",
+  "published_at": "2026-12-22T16:23:21Z",
+  "related_sources": [
+   {
+    "note": "Hyperliquid total perp volume +5.5% in the three days after Coinbase US stock perps launch vs prior equivalent window",
+    "url": "https://x.com/SonarX_HQ/status/2135057052250612132"
+   }
+  ],
+  "related_symbols": [],
+  "reporter_ai": "Grok",
+  "source_platform": "X",
+  "source_type": "social_post",
+  "source_url": "https://x.com/Asymmetry_Fi/status/2135410876882493664",
+  "summary": "Hyperliquid generated $1.56B trading revenue since launch; ~97% used for open-market $HYPE buybacks. Circulating mcap ~$15.4B (~21× trailing earnings) at ~$65. Holds ~3.4% of global perp volume; DEX share of total perps still only 9–12%. HIP-3 builder markets already $4.55B OI. Long-term institutional holdings (ETFs + treasuries + Assistance Fund) ~97.5M $HYPE vs ~235M circulating.",
+  "symbol": "HYPE",
+  "themes": [
+   "Perp DEX",
+   "L1",
+   "Buyback"
+  ],
+  "title": "Hyperliquid revenue, buybacks and valuation case for $HYPE",
+  "intelligence_id": "intel_20261223_grok_82493664",
+  "schema_version": "1.0.0",
+  "is_demo": false,
+  "source_account": "@Asymmetry_Fi",
+  "market": "CRYPTO",
+  "exchange": "",
+  "company_name": "",
+  "sector": [],
+  "sub_industry": [],
+  "tradingview_symbol": "",
+  "bullish_thesis": [],
+  "bearish_thesis": [],
+  "key_claims": [],
+  "catalysts": [],
+  "risks": [],
+  "follow_up_items": [],
+  "confidence": 0,
+  "verification_status": "data_missing",
+  "data_missing_note": "Grok 原始格式缺 schema 欄位，Muse 正規化補空值，未虛構",
+  "collected_at": "2026-12-23T20:48:00+08:00",
+  "retrieved_at": "2026-12-23T20:48:00+08:00",
+  "first_seen_at": "2026-12-23T20:48:00+08:00"
+ },
+ {
+  "access_level": "public",
+  "author": "@lavanyalakshma2",
+  "evidence": [
+   {
+    "content": ">$1B cross-chain assets moved to Chainlink CCIP; >$601M real GPU loans across Ethereum, Solana, Base",
+    "fact_type": "quant_metric",
+    "source": "Author citing USD.AI activity",
+    "statement": ">$1B cross-chain assets moved to Chainlink CCIP; >$601M real GPU loans across Ethereum, Solana, Base",
+    "source_ref": "https://x.com/lavanyalakshma2/status/2135259792046272878",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Switched from LayerZero to Chainlink CCIP after security review",
+    "fact_type": "raw_fact",
+    "source": "Author post",
+    "statement": "Switched from LayerZero to Chainlink CCIP after security review",
+    "source_ref": "https://x.com/lavanyalakshma2/status/2135259792046272878",
+    "as_of": "2026-12-23"
+   }
+  ],
+  "id": "x-2135259792046272878",
+  "published_at": "2026-12-22T06:23:00Z",
+  "related_sources": [],
+  "related_symbols": [],
+  "reporter_ai": "Grok",
+  "source_platform": "X",
+  "source_type": "social_post",
+  "source_url": "https://x.com/lavanyalakshma2/status/2135259792046272878",
+  "summary": "USD.AI migrated over $1B in USDai / sUSDai / CHIP to Chainlink CCIP after security review (dropped LayerZero). Backs >$601M in real GPU loans. Framed as mature DePIN hardware yield rather than pure narrative.",
+  "symbol": "",
+  "themes": [
+   "DePIN",
+   "AI",
+   "RWA",
+   "Hardware Yield"
+  ],
+  "title": "USD.AI moves >$1B cross-chain assets to Chainlink CCIP; >$601M real GPU loans across ETH/Solana/Base",
+  "intelligence_id": "intel_20261223_grok_46272878",
+  "schema_version": "1.0.0",
+  "is_demo": false,
+  "source_account": "@lavanyalakshma2",
+  "market": "CRYPTO",
+  "exchange": "",
+  "company_name": "",
+  "sector": [],
+  "sub_industry": [],
+  "tradingview_symbol": "",
+  "bullish_thesis": [],
+  "bearish_thesis": [],
+  "key_claims": [],
+  "catalysts": [],
+  "risks": [],
+  "follow_up_items": [],
+  "confidence": 0,
+  "verification_status": "data_missing",
+  "data_missing_note": "Grok 原始格式缺 schema 欄位，Muse 正規化補空值，未虛構",
+  "collected_at": "2026-12-23T20:48:00+08:00",
+  "retrieved_at": "2026-12-23T20:48:00+08:00",
+  "first_seen_at": "2026-12-23T20:48:00+08:00"
+ },
+ {
+  "access_level": "public",
+  "author": "@DegenRadar4",
+  "data_missing_note": "Independent on-chain verification of shipping status and activity not performed in this scan; treat as author assertion pending confirmation",
+  "evidence": [
+   {
+    "content": "Most AI/agent tokens remain narrative; these seven are building actual rails",
+    "fact_type": "author_opinion",
+    "source": "Author curated claim",
+    "statement": "Most AI/agent tokens remain narrative; these seven are building actual rails",
+    "source_ref": "https://x.com/DegenRadar4/status/2135323757480710202",
+    "as_of": "2026-12-23"
+   },
+   {
+    "content": "Contract addresses listed for each token",
+    "fact_type": "raw_fact",
+    "source": "Author post",
+    "statement": "Contract addresses listed for each token",
+    "source_ref": "https://x.com/DegenRadar4/status/2135323757480710202",
+    "as_of": "2026-12-23"
+   }
+  ],
+  "id": "x-2135323757480710202",
+  "published_at": "2026-12-22T10:37:10Z",
+  "related_sources": [],
+  "related_symbols": [
+   {
+    "symbol": "CORBEL",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "PALANTIS",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "OREY",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "PANTHEON",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "HIVEMIND",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "Hilbert",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   },
+   {
+    "symbol": "NU8",
+    "market": "CRYPTO",
+    "exchange": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "role": "mentioned"
+   }
+  ],
+  "reporter_ai": "Grok",
+  "source_platform": "X",
+  "source_type": "social_post",
+  "source_url": "https://x.com/DegenRadar4/status/2135323757480710202",
+  "summary": "Curated list of projects claimed to have live functionality: all-in-one tools on Robinhood Chain, multi-leg parlays, P2P AI inference on Solana, multi-asset perps with AI agents, community agent narrative, multi-agent SVM simulation, Zcash NU8 bridge/launchpad. Contract addresses supplied.",
+  "symbol": "",
+  "themes": [
+   "AI Agent",
+   "Perp DEX",
+   "L1"
+  ],
+  "title": "Seven AI/agent tokens asserted to be shipping product vs pure narrative",
+  "intelligence_id": "intel_20261223_grok_80710202",
+  "schema_version": "1.0.0",
+  "is_demo": false,
+  "source_account": "@DegenRadar4",
+  "market": "CRYPTO",
+  "exchange": "",
+  "company_name": "",
+  "sector": [],
+  "sub_industry": [],
+  "tradingview_symbol": "",
+  "bullish_thesis": [],
+  "bearish_thesis": [],
+  "key_claims": [],
+  "catalysts": [],
+  "risks": [],
+  "follow_up_items": [],
+  "confidence": 0,
+  "verification_status": "data_missing",
+  "collected_at": "2026-12-23T20:48:00+08:00",
+  "retrieved_at": "2026-12-23T20:48:00+08:00",
+  "first_seen_at": "2026-12-23T20:48:00+08:00"
+ }
+]

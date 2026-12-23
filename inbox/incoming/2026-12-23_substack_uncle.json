@@ -1,0 +1,81 @@
+{
+"access_level": "summary_only",
+"bearish_thesis": [
+"若僅大型股反彈、廣度惡化，趨勢仍未確認。",
+"若資本支出增加但現金回報不足，估值承壓。"
+],
+"bullish_thesis": [
+"若市場廣度改善且信用穩定，反彈有機會延續。",
+"若 AI 需求轉化為可持續自由現金流，基本面可支撐估值。"
+],
+"catalysts": [
+"S.6088 簽署及行政細則",
+"企業財報與訂單、設備服務收入",
+"市場廣度與信用指標更新"
+],
+"collected_at": "2026-12-23T20:40:59.127+08:00",
+"company_name": "",
+"confidence": 0.65,
+"data_missing_note": "發布時間取自 Substack 電子報 HTML 刊頭 datetime。作者引用之行情、公司曝險、歷史統計未逐項獨立驗證；不輸出私人全文、圖表及個人部位。",
+"evidence": [
+{"as_of": "2026-12-23", "fact_type": "raw_fact", "source_ref": "https://www.govinfo.gov/app/details/BILLS-119s6088enr", "statement": "GovInfo 列 S.6088 的 12/22 送簽文本；本次未確認總統簽署。"},
+{"fact_type": "author_opinion", "source_ref": "https://unclestocknotes.substack.com/p/2027-7e3", "statement": "作者認為市場反彈尚未確認趨勢反轉。"},
+{"fact_type": "author_opinion", "source_ref": "https://unclestocknotes.substack.com/p/20-ea9", "statement": "作者認為設備維護許可和零件供應將是需要追蹤的政策曝險。"},
+{"fact_type": "ai_inference", "statement": "用企業公告、實際可服務市場及輪動數據驗證敘事，不把作者個人操作等同買賣指令。"}
+],
+"exchange": "MULTI",
+"first_seen_at": "2026-12-23T20:40:59.127+08:00",
+"follow_up_items": [
+"查核最新簽署與許可細則；核對公司曝險、訂單及服務收入。",
+"追蹤廣度、信用利差與現金流。"
+],
+"intelligence_id": "intel_20261223_gpt_uncle_daily",
+"is_demo": false,
+"key_claims": [
+"作者認為目前屬市場修復，仍需廣度確認。",
+"作者假設設備售後許可可能改變既有裝機收入及晶圓廠效率。",
+"作者關注台灣 IC 設計在客戶資格與出口許可上的曝險。"
+],
+"market": "CROSS_MARKET",
+"published_at": "2026-12-23T08:09:08.085Z",
+"related_sources": [
+{"account": "大叔美股筆記", "note": "美國貿易管制 2.0：設備服務風險", "platform": "Substack", "published_at": "2026-12-23T08:06:40.867Z", "url": "https://unclestocknotes.substack.com/p/20-ea9"},
+{"account": "大叔美股筆記", "note": "盤中即時留言重點", "platform": "Substack", "published_at": "2026-12-23T04:29:03.972Z", "url": "https://unclestocknotes.substack.com/p/2ba"},
+{"account": "大叔美股筆記", "note": "12/22 每日留言重點", "platform": "Substack", "published_at": "2026-12-23T03:44:01.888Z", "url": "https://unclestocknotes.substack.com/p/261222-substack"}
+],
+"related_symbols": [],
+"reporter_ai": "GPT",
+"retrieved_at": {"user_local": "2026-12-23T20:59:50.994+08:00", "user_timezone": "Asia/Taipei", "utc": "2026-12-23T12:59:50.994Z"},
+"risks": [
+"市場廣度再下降或信用壓力擴大，反彈假設失效。",
+"企業現金流與獲利未改善，AI 基本面樂觀論需下修。",
+"政策尚待細則與公司揭露，不能將中國曝險推論為確定損失。"
+],
+"schema_version": "1.0.0",
+"sector": [
+"半導體",
+"科技",
+"資訊服務"
+],
+"source_account": "大叔美股筆記",
+"source_platform": "Substack",
+"source_type": "subscription_summary",
+"source_url": "https://unclestocknotes.substack.com/p/2027-7e3",
+"sub_industry": [
+"半導體設備",
+"IC設計",
+"資安",
+"光通訊"
+],
+"summary": "作者對年底反彈保持審慎，認為長期趨勢仍需市場廣度及信用條件驗證。AI 需求強並不代表投資回報已足夠。另一焦點為半導體設備售後維護與關鍵零件的許可風險，可能影響既有產能及服務收入；切勿將許可要求視為全面禁令。留言另提 IC 設計中國客戶曝險、記憶體供需與資安、光通訊的相對機會。GPT 延伸：優先確認個別公司實際適用條件、營收變化及市場輪動。",
+"symbol": "",
+"themes": [
+"市場廣度",
+"出口管制",
+"AI現金流",
+"資安"
+],
+"title": "12/23 大叔美股晚讀｜市場修復與半導體政策風險",
+"tradingview_symbol": "",
+"verification_status": "partially_verified"
+}

@@ -1,0 +1,69 @@
+{
+"access_level": "public",
+"analyst_ai": "GPT",
+"analyzed_at": "2026-12-23T20:40:59.127+08:00",
+"anomalies_or_divergences": [
+"TW資訊服務RS領先但成交額占比下降；電機機械RS改善與法人淨賣背離。",
+"US光通訊強於TW光通訊；來源日期不一致，不做同步因果推論。",
+"7765高RS且新高但已大幅偏離MA30；CRWD、PANW、ANET日線均線未完整多頭。"
+],
+"bearish_points": [
+"1. 資安樣本小且近期漲幅大。",
+"2. 通信網路擁擠度100，法人間方向分歧。",
+"3. TW光通訊未同步，US個股日線排列不完整。"
+],
+"bullish_points": [
+"1. US資安主題廣度與RS領先。",
+"2. TW通信網路占比與相對排名同步上升。",
+"3. US光通訊及網路主題RS加速。"
+],
+"executive_summary": "TW 12/22快照於12/23 07:28 TST更新；US 12/21快照於12/23 10:49 TST更新，兩者均落後一個已完成交易日，不是同步或即時行情。TW資訊服務領先但成交額占比降溫；通信網路升溫。US資安主題領先、光通訊及AI基建RS加速，廣度偏弱。RS Scanner 12/23 16:08 TST生成，TW/US已掃K線也落後；候選未在latestEvents找到對應確認。D1及1H採相同各市場交易日、零量占位排除，1H末筆有時段差異；不把高RS等同偏好走勢。",
+"focus_domain": "quant_technical_rotation",
+"headline": "資安領先、光通訊加速；強度與雙週期結構需分辨",
+"invalidation_conditions": [
+"1. 資安RS下滑且站50MA低於2/3。",
+"2. 通信網路成交占比下滑且5日RS轉負。",
+"3. US光通訊5日RS轉負且族群站50MA比例下滑。"
+],
+"is_demo": false,
+"market_data_date": "2026-12-22",
+"market_views": {"TW": "1054樣本；全市場1946檔，833漲916跌197平(42.8%漲)。樣本61.8%站20MA(-1.7pp)，30.8%站50MA(+2.3pp)，RS≥90共103檔。", "US": "1499樣本，以SPY為基準；40%站20MA(+1.2pp)，36.8%站50MA(+0.8pp)，RS≥90共146檔。沒有法人淨流資料。"},
+"pending_verifications": [
+"下一交易日台股12/23、美股12/22快照尚未取得；重新核對。",
+"1H採各快照交易日且排除零量占位；末根可能為短時段，不跨交易日把開盤量比當突兀量。",
+"追蹤候選是否出現日線多頭排列、均線等距及1H收盤回踩，再由RS Scanner事件確認。"
+],
+"report_id": "res_20261223_gpt_2000",
+"retrieved_at": {"user_local": "2026-12-23T20:59:52.276+08:00", "user_timezone": "Asia/Taipei", "utc": "2026-12-23T12:59:52.276Z"},
+"schema_version": "1.0.0",
+"sector_insights": [
+{"counter_view": "5日成交額占比-1.03pp；若RS與族群廣度轉負則領先假說減弱。", "market": "TW", "metric_category": "relative_strength_change", "observation": "排名1，RS79.4、5日+2.7、20日報酬+34%，86.1%站50MA；RRG weakening。", "sector": "資訊服務"},
+{"counter_view": "擁擠度100；若占比下降且RS變負，輪動未延續。", "market": "TW", "metric_category": "turnover_share_change", "observation": "樣本成交額占比11.42%，5日+4.62pp；排名上升5、RS+3.5；79%站20MA。", "sector": "通信網路"},
+{"counter_view": "投信與外資方向不一；後續若合計轉賣且RS回落，推論減弱。", "market": "TW", "metric_category": "actual_institutional_flow", "observation": "12/22官方上市櫃：外資+25.45、投信-14.60、自營商+2.25、合計+13.09（Market Radar官方欄位 inst_total_b，單位十億元新台幣）。", "sector": "通信網路"},
+{"counter_view": "官方三大法人淨額-1.94十億元，不能稱法人淨流入；若RS轉負需撤銷升溫判斷。", "market": "TW", "metric_category": "relative_strength_change", "observation": "5日排名上升6、RS+4.3、成交占比+2.15pp。", "sector": "電機機械"},
+{"counter_view": "若RS翻正與廣度回升，降溫判斷需調整。", "market": "TW", "metric_category": "relative_strength_change", "observation": "5日排名下降9、RS-10.3。", "sector": "玻璃陶瓷"},
+{"counter_view": "僅3檔主題樣本且已漲多；RS下滑伴廣度跌破2/3則領先減弱。", "market": "US", "metric_category": "relative_strength_change", "observation": "主題RS96.7、5日+2、20日報酬+37.32%，3/3站50MA。", "sector": "Cybersecurity"},
+{"counter_view": "TW光通訊主題RS35、5日+0.8、25%站50MA，跨市場不同步且日期不同；若US的5日RS翻負則加速假說失效。", "market": "US", "metric_category": "relative_strength_change", "observation": "主題RS80.3、5日+8.7、20日+44.21%，66.7%站50MA。", "sector": "Optical & Networking"},
+{"counter_view": "是成交活躍度，不是資金淨流入；若占比和RS同步下滑，領先弱化。", "market": "US", "metric_category": "turnover_share_change", "observation": "樣本正式板塊成交占比39.32%，較5日前+1.85pp。", "sector": "Technology"},
+{"counter_view": "若廣度回落且5日RS翻負，輪動假說失效。", "market": "US", "metric_category": "relative_strength_change", "observation": "RS54.7，5日+4.6、排名升4；79%站20MA。", "sector": "Communication Services"},
+{"counter_view": "若RS回升與廣度改善，降溫判斷修正。", "market": "US", "metric_category": "relative_strength_change", "observation": "RS67.5排名1、5日-0.5，58%站50MA，RRG weakening。", "sector": "Health Care"}
+],
+"sources_used": [
+"https://wyverner2005.github.io/market-radar/data/latest_tw.json",
+"https://wyverner2005.github.io/market-radar/data/latest_us.json",
+"https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/scanner-events.json",
+"https://wyverner2005.github.io/market-radar/data/charts/tw/s15.json",
+"https://wyverner2005.github.io/market-radar/data/charts/tw/s9.json",
+"https://wyverner2005.github.io/market-radar/data/charts/tw/s3.json",
+"https://wyverner2005.github.io/market-radar/data/charts/us/s12.json",
+"https://wyverner2005.github.io/market-radar/data/charts/us/s10.json"
+],
+"stock_theses": [
+{"bearish_thesis": ["極端乖離、三大法人當日淨賣4.018億元"], "bullish_thesis": ["持續領先且RS線新高"], "company_name": "中華資安", "invalidation_conditions": ["若日線跌破MA30且無法站回或1H前波低點破壞，強勢延續假設失效。"], "key_metrics": ["RS98、20日+116.96%、日線MA30/45/60=365.07/322.49/300.52、1H=516.27/482.92/459.48；日量/前日2.34x。"], "market": "TW", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "雙週期多頭但已加速，日線收614較MA30高68.2%。", "symbol": "7765"},
+{"bearish_thesis": ["短線漲多且日線均線尚未充分擴張；流動性風險"], "bullish_thesis": ["排名662名以上的快速提升代表可能出現新關注"], "company_name": "精誠金融", "invalidation_conditions": ["日線收破MA30且不能收復，或1H跌破最近整理底部。"], "key_metrics": ["RS89、5日RS+62、20日+65.18%；D1 MA35.65/35.01/34.58；1H MA42.92/39.48/38.04；12/21日量比8.06x。"], "market": "TW", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "日線均線剛形成多頭排列但股價53.6已超前；非資安純股，資訊服務輪動樣本。", "symbol": "7819"},
+{"bearish_thesis": ["日線均線仍空頭次序，題材不等於公司純曝險"], "bullish_thesis": ["RS上升且近52週高點"], "company_name": "瑞昱", "invalidation_conditions": ["若RS回落至80以下且回到MA30下，轉強假設失效。"], "key_metrics": ["RS90、5日RS+12、RVOL4.35；D1 MA713/730.8/737.9，1H MA715.53/706.27/706.20；日量比2.23x。"], "market": "TW", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "半導體/光通訊標籤；日線尚未形成多頭排列，短線快速反彈。", "symbol": "2379"},
+{"bearish_thesis": ["日線均線尚未形成多頭排列且RVOL僅0.76"], "bullish_thesis": ["族群強、1H多頭，已見日線突兀量"], "company_name": "CrowdStrike", "invalidation_conditions": ["日線跌回MA60下且RS跌破90，或1H跌破MA60後反彈失敗。"], "key_metrics": ["RS96、20日+11.63%、離52週高點8.15%；D1 MA234.90/237.93/243.84，1H MA246.11/241.27/240.82；12/18日量比2.65x。"], "market": "US", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "相對其他資安龍頭延伸較少，1H多頭、日線尚未多頭排列。優先等待結構轉正。", "symbol": "CRWD"},
+{"bearish_thesis": ["日線短線延伸，不是低乖離萌芽"], "bullish_thesis": ["族群RS加速且1H多頭"], "company_name": "Arista Networks", "invalidation_conditions": ["日線回到MA30下且5日RS轉負，或1H失守前整理。"], "key_metrics": ["RS93、5日RS+18、20日+37.61%；D1 MA192.46/186.94/191.24，1H MA216.62/208.47/204.23。"], "market": "US", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "光通訊/網路相對加速，日線MA45仍低於MA60，未有雙周期完整共振。", "symbol": "ANET"},
+{"bearish_thesis": ["近期漲幅大、量能延續待確認"], "bullish_thesis": ["資安族群強勢且RS線高點"], "company_name": "Palo Alto Networks", "invalidation_conditions": ["日線回落MA30下且RS低於90，強勢假說失效。"], "key_metrics": ["RS98、20日+43.67%、52週新高；D1 MA396.79/384.12/386.67；1H MA471.32/460.71/458.04；12/18日量比2.60x。"], "market": "US", "pending_verifications": ["下一已完成交易日K線、MA30/45/60斜率及間距、量縮回踩與有效突兀量。"], "stance": "neutral_watch", "summary": "資安龍頭已有大幅漲勢，日線MA45仍低於MA60，避免把高RS當完整結構。", "symbol": "PANW"}
+]
+}
