@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "res_20261222_gpt_demo",
+  "analyst_ai": "GPT",
+  "focus_domain": "quant_technical_rotation",
+  "market_data_date": "2026-12-22",
+  "analyzed_at": "2026-12-23T07:00:00+08:00",
+  "sources_used": [
+    "Market Radar latest_tw.json (2026-12-22)",
+    "Market Radar latest_us.json (2026-12-21)",
+    "RS Scanner scanner-events.json (2026-12-23)"
+  ],
+  "headline": "台股資訊服務與數位雲端相對強度領先全市場，但高檔個股乖離擴大與法人調節需嚴格區分結構階段",
+  "executive_summary": "依 Market Radar 實盤量化數據，台股資訊服務板塊（平均 RS 79.4、20日 +34.0%）穩居第一，數位雲端（RS 61.7、20日 +84.99%）爆發力突出；新興轉強板塊為通信網路（5日排名 +5）與電機機械（+6）。美股短線震盪，Nasdaq 100 單日 -1.33%，但生技醫療局部強勢。針對 7765 中華資安，其已由早期等距階梯上漲進入『趨勢加速』段，追價盈虧比明顯劣於剛形成結構的同族群次強股。",
+  "market_views": {
+    "TW": "市場廣度維持健康區間，但資金高度集中在資訊服務、數位雲端與少數轉強網通股，呈現結構分化而非齊漲。",
+    "US": "S&P 500 5日反彈 +6.16% 後遭遇短線獲利賣壓（單日 -0.42%），60日動能仍為負值，對高估值成長股仍須謹慎。",
+    "CRYPTO": "RS Scanner 30M 升級事件頻繁但延續性分化，應以 4H 多頭排列濾除雜訊，避免在逆勢震盪段追高突兀量。"
+  },
+  "sector_insights": [
+    {
+      "sector": "資訊服務",
+      "market": "TW",
+      "metric_category": "relative_strength_change",
+      "observation": "板塊平均 RS 達 79.4、中位數 RS 89.0，近 20 日 RS +18.9，6590 普鴻、8272 全景軟體、8099 大世科全數進入全市場前 5 名。",
+      "counter_view": "短線漲幅與乖離已偏高，若成交額占比快速放大但指數停滯，須防短線過熱換手。"
+    },
+    {
+      "sector": "數位雲端",
+      "market": "TW",
+      "metric_category": "actual_institutional_flow",
+      "observation": "7765 中華資安最新一日成交額達 82.5 億元（RVOL 1.74），但實際三大法人買賣超為淨賣超 -401.8 百萬元；不可因成交額放大就誤判為法人資金淨流入。",
+      "counter_view": "高檔換手若能迅速量縮守住 1H SMA30/45，仍可能維持強勢整理，但不宜視為低風險起漲點。"
+    },
+    {
+      "sector": "通信網路",
+      "market": "TW",
+      "metric_category": "estimated_capital_attention",
+      "observation": "5 日板塊排名躍升 +5、RS 5日變化 +3.5，推估市場資金關注度正在升溫，值得往光通訊與低軌衛星次產業篩選早期結構股。",
+      "counter_view": "仍需確認後續 5 個交易日成交額占比與 50MA 廣度同步擴張，才可視為確立輪動。"
+    }
+  ],
+  "stock_theses": [
+    {
+      "symbol": "7765",
+      "market": "TW",
+      "company_name": "中華資安",
+      "stance": "neutral_watch",
+      "summary": "技術結構屬經典『SMA30>45>60 階梯推進 → 趨勢加速』案例（RS 98、20日 +116.96%），但當前距離均線過遠且單日法人調節 -401.8M，策略上僅適合已持有者追蹤出場或等待 1H 回踩整理，不建議現價追高。",
+      "key_metrics": ["RS 98 (20d +12)", "20日報酬 +116.96%", "三大法人單日 -401.8M", "RVOL 1.74"],
+      "bullish_thesis": ["全市場領頭羊地位明確，RS Line 創高且族群多檔共振"],
+      "bearish_thesis": ["距離 SMA30 乖離極大，加上法人單日逢高調節，短線回撤風險高"],
+      "pending_verifications": ["1H 週期能否量縮回踩 SMA30/45 並出現承接縮量"],
+      "invalidation_conditions": ["爆量長黑跌破前一根突兀量低點，或 1H 結構失守 SMA60"]
+    },
+    {
+      "symbol": "8272",
+      "market": "TW",
+      "company_name": "全景軟體",
+      "stance": "constructive",
+      "summary": "同屬資安與資訊服務領先族群（RS 99、20日 RS +14），可作為驗證資安板塊擴散強度的核心觀察指標。",
+      "key_metrics": ["RS 99 (20d +14)", "資訊服務板塊排名 #1"],
+      "bullish_thesis": ["板塊與個股雙重領先，與 7765 形成族群領漲雙箭頭"],
+      "bearish_thesis": ["中小型軟體股流動性波動較大，須嚴控部位與停損"],
+      "pending_verifications": ["是否維持 SMA30>45>60 等距上揚且回調不破 MA45"],
+      "invalidation_conditions": ["收盤有效跌破日線 SMA45 且板塊排名跌出前 5"]
+    }
+  ],
+  "anomalies_or_divergences": [
+    "7765 中華資安出現『價格大漲 +8.29% 但實際三大法人淨賣超 -401.8M』之籌碼背離，顯示主力換手與內資/散戶動能主導，須特別留意高檔震盪。",
+    "美股大盤 60 日動能仍弱（NDX -9.08%），與台股局部軟體股飆漲形成跨市場風險偏好背離。"
+  ],
+  "bullish_points": [
+    "台股資訊服務與數位雲端具明確板塊領先地位，非單一個股孤立上漲。",
+    "通信網路與電機機械開始接棒轉強，有利市場健康輪動。"
+  ],
+  "bearish_points": [
+    "領漲資安股短線乖離已大，追高容易面臨回踩震盪。",
+    "美股科技股尚未確認中期多頭反轉，外部總經與風險偏好仍是潛在干擾。"
+  ],
+  "pending_verifications": [
+    "未來 5 個交易日，資安族群若出現回檔，成交量是否顯著萎縮並守住 SMA30。",
+    "通信網路與電機機械能否從『新興強勢』晉升為『持續領先』。"
+  ],
+  "invalidation_conditions": [
+    "台股 50MA 廣度跌破 45% 且資訊服務板塊 5 日排名急墜超過 5 名。",
+    "7765 與 8272 同時出現高檔爆量長黑並跌破日線 SMA30。"
+  ],
+  "access_level": "public",
+  "is_demo": true
+}

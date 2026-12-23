@@ -1,0 +1,20 @@
+{
+  "root_folder_name": "Alpha Radar",
+  "sync_policy": "never_sync_private_raw",
+  "folders": {
+    "00_System": { "purpose": "Schema、設定檔、Drive manifest 與維護手冊", "sync_to_public": false },
+    "01_Grok_X": { "purpose": "Grok X 全球市場與加密敘事 JSON", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_grok_x.json" },
+    "02_Muse_Meta": { "purpose": "Muse Threads/FB/IG 情報 JSON", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_muse_meta.json" },
+    "03_Podcast": { "purpose": "Podcast 重點與時間戳記 JSON（股癌等）", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_podcast_<show>.json" },
+    "04_YouTube": { "purpose": "YouTube 影片重點與時間戳記 JSON（韭菜畢業班等）", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_youtube_<channel>.json" },
+    "05_Vocus": { "purpose": "Vocus 訂閱來源合規摘要 JSON（摩股資本、邏輯投資，不含全文）", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_vocus_<author>.json" },
+    "06_Substack": { "purpose": "Substack 晨讀合規摘要 JSON（大叔美股筆記，不含全文）", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_substack_<author>.json" },
+    "07_GPT_Research": { "purpose": "GPT (Astra) 量化、輪動、反方觀點研究 JSON", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_gpt_research.json" },
+    "08_Gemini_Research": { "purpose": "Gemini (G) 基本面、財報、供應鏈研究 JSON", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_gemini_research.json" },
+    "09_Market_Data": { "purpose": "Market Radar / RS Scanner 快照備份", "sync_to_public": false },
+    "10_Daily_Brief": { "purpose": "每日市場五分鐘 JSON / Markdown 備份", "sync_to_public": true, "file_pattern": "YYYY-MM-DD_daily_brief.json" },
+    "11_History": { "purpose": "SQLite 資料庫備份與歷史回測報表", "sync_to_public": false },
+    "12_Manual_Input": { "purpose": "手動貼上的連結、Markdown、純文字筆記（由 Muse 轉標準 JSON）", "sync_to_public": false },
+    "13_Private_Raw_NoSync": { "purpose": "付費訂閱原文、截圖與私人詳細筆記（嚴禁同步至公開 Repo 或網站）", "sync_to_public": false }
+  }
+}

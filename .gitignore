@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+data/*.sqlite
+data/*.sqlite-*
+data/private/
+inbox/private/
+config/drive_manifest.local.json
+*.secret.json

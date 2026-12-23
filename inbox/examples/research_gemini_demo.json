@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "res_20261222_gemini_demo",
+  "analyst_ai": "Gemini",
+  "focus_domain": "fundamental_supply_chain",
+  "market_data_date": "2026-12-22",
+  "analyzed_at": "2026-12-23T08:00:00+08:00",
+  "sources_used": [
+    "Market Radar latest_tw.json (2026-12-22)",
+    "Market Radar latest_us.json (2026-12-21)",
+    "Alpha Radar Taxonomy & Supply Chain Map"
+  ],
+  "headline": "資安產業受惠法規合規與 AI 防護剛性需求具中長期基本面支撐，惟短線評價重評速度已領先營收兌現",
+  "executive_summary": "從產業基本面與上下游供應鏈檢視，台灣資安與資訊服務業者（7765 中華資安、8272 全景軟體、6590 普鴻、6614 資拓宏宇）處於『政府零信任升級 + 上市櫃資安合規 + 企業 SOC 委外化』交會點。中游託管監控 (MSSP) 與身分認證軟體具備高毛利與高客戶轉換成本優勢。然而與美股同業相比，台股資安廠受限於單一市場規模，若估值倍數在短期內大幅拉升，後續必須透過月營收年增率加速與海外/跨產業滲透率驗證基本面兌現。",
+  "market_views": {
+    "TW": "資訊服務與數位雲端受惠內需剛性 IT 升級與關稅免疫特性，成為資金在外部貿易不確定下的防禦兼成長配置；同時 AI 電力（電機機械）與光通訊（通信網路）基本面訂單能見度仍高。",
+    "US": "美股醫療保健與部分利基科技股展現基本面防禦力；AI 基建正由純算力晶片向電力、散熱、高速光互連與企業軟體應用延伸。",
+    "CRYPTO": "鏈上真實手續費收入與 RWA 資產規模增長，逐漸成為區分具基本面支撐協議與純情緒迷因代幣的核心濾網。"
+  },
+  "sector_insights": [
+    {
+      "sector": "資安 / 資訊服務",
+      "market": "TW",
+      "metric_category": "fundamental_catalyst",
+      "observation": "台灣關鍵基礎設施、金融與高科技製造業持續導入零信任與 OT 資安監控，訂閱型 SOC 託管服務有助提升毛利率與獲利穩定度。",
+      "counter_view": "國內專案認列具季節性，且高估值下市場對單月營收放緩的容忍度極低。"
+    },
+    {
+      "sector": "電機機械 / AI電力",
+      "market": "TW",
+      "metric_category": "fundamental_catalyst",
+      "observation": "北美電網汰換與 AI 資料中心電力設備長交期支撐重電廠訂單能見度，與 Market Radar 偵測到的電機機械 5 日排名 +6 相互呼應。",
+      "counter_view": "須持續監控銅價原物料成本與美國關稅/匯率對毛利率的邊際影響。"
+    }
+  ],
+  "stock_theses": [
+    {
+      "symbol": "7765",
+      "market": "TW",
+      "company_name": "中華資安",
+      "stance": "constructive",
+      "summary": "基本面屬台灣資安託管服務龍頭之一，結合母集團電信網路通路與高續約率 SOC 服務，商業模式具護城河；中長期產業趨勢正向，但短線漲幅已反映高度樂觀預期，須緊盯後續月營收與營益率兌現。",
+      "key_metrics": ["經常性資安服務占比高", "客戶涵蓋政府/金融/關鍵基礎設施", "所屬數位雲端板塊排名 #3"],
+      "bullish_thesis": ["高續約訂閱制商業模式，AI 時代攻防需求持續拉升企業資安預算"],
+      "bearish_thesis": ["20日急漲逾倍後本益比大幅墊高，需防範基本面增速跟不上股價評價"],
+      "pending_verifications": ["下期月營收年增率是否維持高雙位數成長", "季報合約負債與毛利率是否同步擴張"],
+      "invalidation_conditions": ["連續兩個月營收年增率明顯放緩或大型企業合約流失導致毛利率下滑"]
+    },
+    {
+      "symbol": "8272",
+      "market": "TW",
+      "company_name": "全景軟體",
+      "stance": "constructive",
+      "summary": "深耕零信任身分認證、PKI 數位憑證與金融資安解決方案，直接對應政府與金融業合規升級需求。",
+      "key_metrics": ["零信任身分認證與電子簽章產品線", "資訊服務板塊排名 #1"],
+      "bullish_thesis": ["純度高的零信任與身分認證軟體商，具高度法規驅動催化劑"],
+      "bearish_thesis": ["股本小、單一大型專案認列時點易造成單月營收跳動"],
+      "pending_verifications": ["金融與政府零信任標案接單與認列節奏"],
+      "invalidation_conditions": ["核心零信任產品營收占比停滯或毛利率顯著下滑"]
+    }
+  ],
+  "anomalies_or_divergences": [
+    "台股資安股短線評價快速重評，股價動能顯著領先於季度財報揭露節奏，屬於『敘事與資金關注先行、財報驗證在後』階段。"
+  ],
+  "bullish_points": [
+    "資安支出具法規強制性與關稅免疫力，在宏觀不確定環境下易成為資金避風港。",
+    "AI 電力與光通訊供應鏈仍有實質資本支出與長單支撐。"
+  ],
+  "bearish_points": [
+    "台灣軟體市場規模有限，部分個股若缺乏海外擴張或新產品曲線，高本益比難以長期維持。"
+  ],
+  "pending_verifications": [
+    "檢視 7765、8272、6590 最新月營收與季報合約負債，驗證基本面是否跟上股價重評。",
+    "追蹤北美 CSP 最新一季資本支出指引是否上修電力與光互連預算。"
+  ],
+  "invalidation_conditions": [
+    "產業龍頭法說會下修全年成長展望，或企業 IT 支出調查轉為全面緊縮。"
+  ],
+  "access_level": "public",
+  "is_demo": true
+}

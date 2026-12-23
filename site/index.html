@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Radar｜市場情報雷達</title>
+  <meta name="description" content="Alpha Radar — 跨市場情報研究、概念敘事追蹤、偏好走勢辨識與雙週期 K 線研究平台。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9AD58' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cline x1='12' y1='12' x2='18.8' y2='5.2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="brand-btn" id="brandHomeBtn" title="回到每日市場五分鐘">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="12" x2="18.5" y2="5.5"/>
+            </svg>
+          </span>
+          <span class="brand-name">Alpha Radar</span>
+          <span class="brand-sub">市場情報雷達</span>
+        </button>
+
+        <div class="cross-links" aria-label="生態系快捷連結">
+          <a class="ext-link" href="https://wyverner2005.github.io/market-radar/" target="_blank" rel="noopener" title="前往 Market Radar 板塊輪動與量化數據">
+            <span>Market Radar</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="ext-link" href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener" title="前往 RS Scanner 技術掃描器">
+            <span>RS Scanner</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="主要功能分頁">
+        <button class="nav-tab active" data-tab="brief"><span class="tab-num">01</span><span>市場五分鐘</span></button>
+        <button class="nav-tab" data-tab="wall"><span class="tab-num">02</span><span>機會圖牆</span></button>
+        <button class="nav-tab" data-tab="narratives"><span class="tab-num">03</span><span>市場敘事</span></button>
+        <button class="nav-tab" data-tab="research"><span class="tab-num">04</span><span>AI 研究</span></button>
+        <button class="nav-tab" data-tab="sources"><span class="tab-num">05</span><span>情報來源</span></button>
+        <button class="nav-tab" data-tab="history"><span class="tab-num">06</span><span>歷史追蹤</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-wrap" title="全域搜尋代號、公司、題材或來源 (按 / 聚焦)">
+          <input type="search" id="globalSearch" placeholder="搜尋 7765 / 資安 / 來源..." autocomplete="off">
+        </div>
+        <select id="dateSelect" class="date-select" title="切換每日報告歷史日期" aria-label="報告日期"></select>
+        <button class="icon-btn" id="favFilterBtn" title="只顯示收藏標的">★ <span id="favCount">0</span></button>
+        <button class="icon-btn" id="settingsBtn" title="K線、均線、突兀量與介面設定">⚙ <span class="hide-sm">設定</span></button>
+        <button class="icon-btn" id="themeToggleBtn" title="切換網頁淺色／深色閱讀模式">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell" id="appRoot">
+    <div class="loading-box">正在載入 Alpha Radar 情報與真實市場行情...</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Alpha Radar｜市場情報雷達</strong> · Data-driven 跨市場研究系統 ·
+        <a href="https://wyverner2005.github.io/market-radar/" target="_blank" rel="noopener">Market Radar</a> ·
+        <a href="https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html" target="_blank" rel="noopener">RS Scanner</a>
+      </div>
+      <div class="footer-meta" id="footerMeta">資料僅供個人研究參考，不構成投資建議。公開站僅收錄合規整理摘要，不含付費原文或私人憑證。</div>
+    </div>
+  </footer>
+
+  <!-- K-Line Lightbox Modal (RS Scanner Parity: Dual/Single + Keyboard Left/Right/Esc) -->
+  <div class="modal-backdrop" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="雙週期 K 線放大檢視">
+      <div class="modal-head">
+        <div class="lightbox-heading" id="lightboxHeading">K線放大檢視</div>
+        <div class="modal-head-actions">
+          <button class="btn btn-sm" id="lbModeToggle">切換單/雙圖</button>
+          <button class="btn btn-sm" id="lbPrevBtn" title="上一檔 (←)">← 上一檔</button>
+          <button class="btn btn-sm" id="lbNextBtn" title="下一檔 (→)">下一檔 →</button>
+          <button class="btn btn-sm btn-primary" id="lbCloseBtn" title="關閉 (Esc)">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="lightbox-body" id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- General Modal (Settings / Manual Import / AI JSON Import / Source Detail) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">設定</h3>
+        <button class="btn btn-sm" id="modalCloseBtn">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./kline-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

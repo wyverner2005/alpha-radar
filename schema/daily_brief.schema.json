@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wyverner2005.github.io/alpha-radar/schema/daily_brief.schema.json",
+  "title": "Alpha Radar Daily Brief v1.0.0",
+  "description": "每日市場五分鐘結構化輸出格式。可由程式自動彙整生成，亦支援 Muse 以 JSON 覆寫文字敘事與結論。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "brief_date",
+    "generated_at",
+    "headline",
+    "summary_paragraph",
+    "key_numbers",
+    "market_environment",
+    "emerging_narratives",
+    "bull_bear_views",
+    "priority_watch",
+    "next_observations",
+    "yesterday_delta",
+    "source_health"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "brief_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "editor": { "type": "string" },
+    "headline": { "type": "string" },
+    "summary_paragraph": { "type": "string" },
+    "key_numbers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "delta", "context"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "delta": { "type": "string" },
+          "tone": { "type": "string", "enum": ["positive", "negative", "neutral", "warning"] },
+          "context": { "type": "string" }
+        }
+      }
+    },
+    "market_environment": {
+      "type": "object",
+      "required": ["CRYPTO", "TW", "US"],
+      "properties": {
+        "CRYPTO": { "type": "object" },
+        "TW": { "type": "object" },
+        "US": { "type": "object" }
+      }
+    },
+    "emerging_narratives": {
+      "type": "object",
+      "properties": {
+        "emerging": { "type": "array" },
+        "accelerating": { "type": "array" },
+        "leading": { "type": "array" },
+        "broadening": { "type": "array" },
+        "cooling": { "type": "array" }
+      }
+    },
+    "bull_bear_views": {
+      "type": "object",
+      "properties": {
+        "bullish": { "type": "array" },
+        "bearish": { "type": "array" }
+      }
+    },
+    "priority_watch": { "type": "array" },
+    "next_observations": { "type": "array", "items": { "type": "string" } },
+    "yesterday_delta": { "type": "array" },
+    "source_health": { "type": "array" },
+    "is_demo_enriched": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "description": "Alpha Radar 獨立偏好走勢評分規格（獨立於 RS 排名，可隨時調整權重與參數）",
+  "weights": {
+    "ma_order": 15,
+    "ma_rising": 15,
+    "ma_spacing_equidistant": 20,
+    "price_stair_step": 20,
+    "pullback_and_consolidation": 15,
+    "breakout_sudden_volume": 10,
+    "dual_tf_alignment": 5
+  },
+  "ma_periods": [30, 45, 60],
+  "sudden_volume": {
+    "definition": "current_volume / previous_bar_volume (strictly matching RS Scanner)",
+    "level_1_mult": 2.5,
+    "level_2_mult": 5.0,
+    "lookback_bars": 12
+  },
+  "parameters": {
+    "slope_lookback_bars": 10,
+    "spacing_lookback_bars": 15,
+    "ideal_gap_ratio_min": 0.6,
+    "ideal_gap_ratio_max": 1.65,
+    "ideal_extension_above_ma30_max_pct": 18.0,
+    "max_pullback_below_ma45_pct": 3.5,
+    "atr_period": 14,
+    "min_bars_daily": 75,
+    "min_bars_intraday": 65,
+    "full_market_min_turnover_tw_ntd": 15000000,
+    "full_market_min_turnover_us_usd": 3000000
+  },
+  "stage_thresholds": {
+    "preferred_trend_min_score": 70,
+    "emerging_min_score": 52,
+    "overextended_ma30_pct": 22.0,
+    "pullback_zone_ma30_pct": 4.5
+  }
+}

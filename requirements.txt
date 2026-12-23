@@ -1,0 +1,4 @@
+# Alpha Radar Python 3.12 ETL Pipeline
+# Core pipeline uses Python 3.12 standard library only (zero external cost & fast GitHub Actions runs).
+# Optional packages below are only needed if you want draft-2020-12 strict JSONSchema library verification:
+# jsonschema>=4.20.0

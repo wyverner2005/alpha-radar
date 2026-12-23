@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wyverner2005.github.io/alpha-radar/schema/intelligence.schema.json",
+  "title": "Alpha Radar Unified Intelligence Record v1.0.0",
+  "description": "統一跨 AI 情報資料格式。支援一文多標的、一標的多產業、純產業情報、多來源事件聚類、原始事實與 AI 推論分離、以及訂閱來源合規摘要。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "intelligence_id",
+    "source_platform",
+    "source_account",
+    "source_type",
+    "source_url",
+    "published_at",
+    "collected_at",
+    "first_seen_at",
+    "reporter_ai",
+    "market",
+    "exchange",
+    "symbol",
+    "tradingview_symbol",
+    "company_name",
+    "sector",
+    "sub_industry",
+    "themes",
+    "title",
+    "summary",
+    "key_claims",
+    "catalysts",
+    "bullish_thesis",
+    "bearish_thesis",
+    "risks",
+    "evidence",
+    "confidence",
+    "verification_status",
+    "related_symbols",
+    "related_sources",
+    "access_level"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "intelligence_id": {
+      "type": "string",
+      "pattern": "^intel_[a-z0-9_\\-]{8,64}$",
+      "description": "全域唯一情報 ID（例如 intel_20261222_grok_001）"
+    },
+    "event_cluster_id": {
+      "type": ["string", "null"],
+      "description": "去重聚類 ID（由程式自動計算，將同一原始事件的多帳號轉貼歸類）"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "source_platform": {
+      "type": "string",
+      "enum": [
+        "X",
+        "Threads",
+        "Facebook",
+        "Instagram",
+        "Podcast",
+        "YouTube",
+        "Substack",
+        "Vocus",
+        "MarketRadar",
+        "RSScanner",
+        "GPT",
+        "Gemini",
+        "Manual",
+        "Other"
+      ]
+    },
+    "source_account": {
+      "type": "string",
+      "minLength": 1,
+      "description": "作者、頻道或節目名稱（例如 股癌、韭菜畢業班、大叔美股筆記、摩股資本、邏輯投資）"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "social_post",
+        "podcast_episode",
+        "youtube_video",
+        "subscription_summary",
+        "quant_signal",
+        "technical_event",
+        "ai_research",
+        "manual_note"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "description": "原始文章、貼文、Podcast 或 YouTube 連結（若來源缺失填 empty string 並於 data_missing_note 說明）"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "原始來源發布時間（ISO 8601，含時區）"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "AI 或系統蒐集此筆資料的時間"
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "系統首次發現此情報/事件的時間（不可回溯覆寫）"
+    },
+    "reporter_ai": {
+      "type": "string",
+      "enum": ["Grok", "Muse", "GPT", "Gemini", "MarketRadar", "RSScanner", "Manual"]
+    },
+    "market": {
+      "type": "string",
+      "enum": ["TW", "US", "CRYPTO", "CROSS_MARKET", "MACRO"]
+    },
+    "exchange": {
+      "type": "string",
+      "description": "主標的交易所（TWSE / TPEX / NASDAQ / NYSE / BINANCE / MULTI / N/A）"
+    },
+    "symbol": {
+      "type": "string",
+      "description": "主要標的代號（如 7765、NVDA、BTCUSDT.P；純產業/總經情報可留空字串）"
+    },
+    "tradingview_symbol": {
+      "type": "string",
+      "description": "TradingView 標準代號（如 TWSE:7765、NASDAQ:NVDA、BINANCE:BTCUSDT.P；純產業可留空）"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "主要標的公司或代幣名稱（如 中華資安；純產業情報可填族群名稱或留空）"
+    },
+    "sector": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "對應一個或多個正式板塊（支援一標的多產業）"
+    },
+    "sub_industry": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "對應一個或多個次產業"
+    },
+    "themes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "概念族群 / 市場敘事標籤（如 資安、AI電力、光通訊）"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "description": "自行歸納的核心研究重點（嚴禁貼入付費全文或大段原文重述）"
+    },
+    "key_claims": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "原作者提出的主要論點（事實與觀點分列）"
+    },
+    "catalysts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "值得追蹤的催化劑與事件"
+    },
+    "bullish_thesis": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "正面論點"
+    },
+    "bearish_thesis": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "反面論點與質疑"
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "風險因子與可能失效情境"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact_type", "statement"],
+        "properties": {
+          "fact_type": {
+            "type": "string",
+            "enum": ["raw_fact", "quant_metric", "author_opinion", "ai_inference"]
+          },
+          "statement": { "type": "string" },
+          "metric_value": { "type": ["string", "number", "null"] },
+          "as_of": { "type": ["string", "null"] },
+          "source_ref": { "type": ["string", "null"] }
+        }
+      },
+      "description": "嚴格區分原始事實 (raw_fact)、客觀量化數據 (quant_metric)、原作者觀點 (author_opinion) 與 AI 推論 (ai_inference)"
+    },
+    "ai_extension": {
+      "type": ["string", "null"],
+      "description": "AI 獨立延伸研究（與原作者論點明確分離）"
+    },
+    "follow_up_items": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "後續需要驗證與追蹤的具體事項"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "情報可信度 0.00 - 1.00"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unverified", "partially_verified", "verified", "refuted", "data_missing", "demo_fixture"]
+    },
+    "related_symbols": {
+      "type": "array",
+      "description": "一篇文章對應多個標的時，列出所有關聯標的",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "market"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "market": { "type": "string", "enum": ["TW", "US", "CRYPTO"] },
+          "exchange": { "type": "string" },
+          "tradingview_symbol": { "type": "string" },
+          "company_name": { "type": "string" },
+          "role": { "type": "string", "description": "例如 primary / peer / upstream / downstream" }
+        }
+      }
+    },
+    "related_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": { "type": "string" },
+          "account": { "type": "string" },
+          "url": { "type": "string" },
+          "published_at": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      },
+      "description": "同一事件的其他獨立或轉貼來源"
+    },
+    "media_meta": {
+      "type": ["object", "null"],
+      "description": "Podcast 與 YouTube 專屬中繼資料，支援時間戳記跳轉",
+      "properties": {
+        "show_name": { "type": "string" },
+        "episode_number": { "type": "string" },
+        "episode_title": { "type": "string" },
+        "duration_sec": { "type": ["integer", "null"] },
+        "timestamps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timecode", "seconds", "topic"],
+            "properties": {
+              "timecode": { "type": "string", "description": "例如 18:45" },
+              "seconds": { "type": "integer", "minimum": 0 },
+              "topic": { "type": "string" },
+              "symbols": { "type": "array", "items": { "type": "string" } },
+              "jump_url": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "access_level": {
+      "type": "string",
+      "enum": ["public", "summary_only", "private_only"],
+      "description": "public=公開來源；summary_only=付費訂閱來源之合規自行歸納摘要（不含全文與付費圖表）；private_only=僅限私人 Drive，禁止發布至公開 Repo 或網站"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否為系統測試與介面驗證用的範例情報（正式上線後不得混充真實來源）"
+    },
+    "data_missing_note": {
+      "type": ["string", "null"],
+      "description": "若來源無法取得或僅有部分資訊，明確標示缺失原因，禁止虛構"
+    }
+  }
+}

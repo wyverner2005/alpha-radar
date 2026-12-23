@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    { "id": "grok_x", "name": "Grok · X 全球情報", "platform": "X", "ai": "Grok", "drive_folder": "01_Grok_X", "schedule_tst": "07:30 / 22:00", "access_default": "public", "reliability_weight": 0.78 },
+    { "id": "muse_threads", "name": "Muse · Threads / FB / IG", "platform": "Threads", "ai": "Muse", "drive_folder": "02_Muse_Meta", "schedule_tst": "07:30 / 22:00", "access_default": "public", "reliability_weight": 0.75 },
+    { "id": "podcast_gooaye", "name": "股癌 Podcast", "platform": "Podcast", "ai": "Muse", "drive_folder": "03_Podcast", "schedule_tst": "新集發布觸發", "access_default": "public", "reliability_weight": 0.85 },
+    { "id": "podcast_leek", "name": "韭菜畢業班 Podcast/YT", "platform": "YouTube", "ai": "Muse", "drive_folder": "04_YouTube", "schedule_tst": "新片發布觸發", "access_default": "public", "reliability_weight": 0.82 },
+    { "id": "vocus_mogu", "name": "Vocus 摩股資本（重點摘要）", "platform": "Vocus", "ai": "Muse", "drive_folder": "05_Vocus", "schedule_tst": "新文發布觸發", "access_default": "summary_only", "reliability_weight": 0.88 },
+    { "id": "vocus_logic", "name": "Vocus 邏輯投資（重點摘要）", "platform": "Vocus", "ai": "Muse", "drive_folder": "05_Vocus", "schedule_tst": "新文發布觸發", "access_default": "summary_only", "reliability_weight": 0.88 },
+    { "id": "substack_uncle", "name": "大叔美股筆記 Substack（晨讀摘要）", "platform": "Substack", "ai": "GPT", "drive_folder": "06_Substack", "schedule_tst": "07:00", "access_default": "summary_only", "reliability_weight": 0.86 },
+    { "id": "gpt_research", "name": "GPT (Astra) 量化與結構研究", "platform": "GPT", "ai": "GPT", "drive_folder": "07_GPT_Research", "schedule_tst": "07:00 / 16:00", "access_default": "public", "reliability_weight": 0.85 },
+    { "id": "gemini_research", "name": "Gemini (G) 基本面與供應鏈研究", "platform": "Gemini", "ai": "Gemini", "drive_folder": "08_Gemini_Research", "schedule_tst": "08:00 / 16:00", "access_default": "public", "reliability_weight": 0.85 },
+    { "id": "market_radar", "name": "Market Radar 客觀量化資料", "platform": "MarketRadar", "ai": "MarketRadar", "drive_folder": "09_Market_Data", "schedule_tst": "自動同步", "access_default": "public", "reliability_weight": 0.98 },
+    { "id": "rs_scanner", "name": "RS Scanner 雙週期掃描事件", "platform": "RSScanner", "ai": "RSScanner", "drive_folder": "09_Market_Data", "schedule_tst": "08:00 / 22:00", "access_default": "public", "reliability_weight": 0.96 }
+  ]
+}

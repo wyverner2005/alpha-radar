@@ -1,0 +1,65 @@
+name: Update Alpha Radar Daily Pipeline
+
+on:
+  schedule:
+    # 08:15 TST (00:15 UTC), 16:00 TST (08:00 UTC), 22:00 TST (14:00 UTC)
+    - cron: "15 0 * * 1-5"
+    - cron: "0 8 * * 1-5"
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      include_demo:
+        description: "Include demo fixtures in inbox/examples/"
+        required: false
+        default: "false"
+      backfill_1h:
+        description: "Backfill missing 1H candles via RS Stock Proxy"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout alpha-radar
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore SQLite history cache
+        uses: actions/cache@v4
+        with:
+          path: data/alpha_radar.sqlite
+          key: alpha-radar-sqlite-${{ github.run_id }}
+          restore-keys: |
+            alpha-radar-sqlite-
+
+      - name: Run unified update_alpha_radar.py
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.include_demo }}" = "true" ]; then FLAGS="$FLAGS --include-demo"; fi
+          if [ "${{ github.event.inputs.backfill_1h }}" = "true" ]; then FLAGS="$FLAGS --backfill-1h"; fi
+          python3 scripts/update_alpha_radar.py $FLAGS
+
+      - name: Run automated verification tests
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Commit updated site/data JSON if changed
+        run: |
+          git config user.name "Alpha Radar Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): scheduled Alpha Radar update $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          else
+            echo "No changes in site/data"
+          fi
