@@ -1,11 +1,7 @@
 name: Update Alpha Radar Daily Pipeline
 
 on:
-  schedule:
-    # 08:15 TST (00:15 UTC), 16:00 TST (08:00 UTC), 22:00 TST (14:00 UTC)
-    - cron: "15 0 * * 1-5"
-    - cron: "0 8 * * 1-5"
-    - cron: "0 14 * * 1-5"
+  # Scheduled cron triggers disabled per user request (manual workflow_dispatch only)
   workflow_dispatch:
     inputs:
       include_demo:
