@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wyverner2005.github.io/alpha-radar/schema/daily_brief_v2.schema.json",
+  "title": "Alpha Radar V2 Evening Brief Schema (v2.0.0)",
+  "description": "私人金融研究晚報（市場五分鐘 V2）正式資料格式，分離簡報發布日與各市場行情基準日，支援七大雜誌化研究區塊與不可回溯歷史快照。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "brief_date",
+    "generated_at",
+    "editorial_headline",
+    "market_stories",
+    "featured_insights",
+    "social_highlights",
+    "rotation_alerts",
+    "consensus_divergence",
+    "chart_candidates",
+    "research_tracker",
+    "changes_since_yesterday",
+    "source_freshness"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "brief_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "editorial_headline": {
+      "type": "object",
+      "required": ["title", "core_conclusion", "key_numbers", "narrative_tags", "edition_label"],
+      "properties": {
+        "edition_label": { "type": "string" },
+        "title": { "type": "string" },
+        "core_conclusion": { "type": "string" },
+        "key_numbers": { "type": "array", "maxItems": 3 },
+        "narrative_tags": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "market_stories": { "type": "array", "maxItems": 4 },
+    "featured_insights": { "type": "array", "maxItems": 2 },
+    "social_highlights": { "type": "array", "maxItems": 4 },
+    "rotation_alerts": { "type": "array", "maxItems": 6 },
+    "consensus_divergence": { "type": "array" },
+    "chart_candidates": { "type": "array", "maxItems": 5 },
+    "research_tracker": {
+      "type": "object",
+      "required": ["changed_items", "unchanged_items", "summary_counts"],
+      "properties": {
+        "changed_items": { "type": "array" },
+        "unchanged_items": { "type": "array" },
+        "summary_counts": { "type": "object" }
+      }
+    },
+    "changes_since_yesterday": { "type": "object" },
+    "source_freshness": { "type": "object" }
+  }
+}

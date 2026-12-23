@@ -222,6 +222,43 @@ class TestAlphaRadarPipeline(unittest.TestCase):
         self.assertIn("記憶體", themes)
         self.assertIn("AI伺服器", themes)
 
+    def test_grok_normalizer_separates_format_and_veracity(self):
+        from normalizer import normalize_intelligence_record
+        grok_path = ROOT / "inbox" / "incoming" / "2026-12-23_grok_x.json"
+        if not grok_path.exists():
+            self.skipTest("2026-12-23_grok_x.json not present")
+        items = json.loads(grok_path.read_text(encoding="utf-8"))
+        normalized = [normalize_intelligence_record(x) for x in items]
+        # First item cites DWF Labs & RedStone quant_metric -> must NOT be data_missing, and must NOT fabricate bullish_thesis!
+        first = normalized[0]
+        self.assertEqual(first["claim_status"], "partially_verified")
+        self.assertEqual(first["verification_status"], "partially_verified")
+        self.assertEqual(first["bullish_thesis"], [])
+        self.assertIn("bullish_thesis", first["missing_optional_fields"])
+        self.assertIn(first["schema_completeness"], ("partial_normalized", "minimal"))
+        # Unverified assertion list (@DegenRadar4) -> social_rumor
+        last = next(x for x in normalized if x["source_account"] == "@DegenRadar4")
+        self.assertEqual(last["claim_status"], "social_rumor")
+
+    def test_v2_evening_brief_and_tracker_outputs(self):
+        v2_path = ROOT / "site" / "data" / "brief_v2_latest.json"
+        if not v2_path.exists():
+            self.skipTest("Run update_alpha_radar.py first")
+        b = json.loads(v2_path.read_text(encoding="utf-8"))
+        self.assertEqual(b["schema_version"], "2.0.0")
+        for key in (
+            "editorial_headline", "market_stories", "featured_insights", "social_highlights",
+            "rotation_alerts", "consensus_divergence", "chart_candidates", "research_tracker",
+            "changes_since_yesterday", "source_freshness",
+        ):
+            self.assertIn(key, b)
+        self.assertLessEqual(len(b["editorial_headline"]["key_numbers"]), 3)
+        self.assertTrue(2 <= len(b["market_stories"]) <= 4)
+        self.assertTrue(1 <= len(b["featured_insights"]) <= 2)
+        self.assertTrue(len(b["chart_candidates"]) >= 3)
+        # Strict privacy gate on V2 output
+        self.assertEqual(scan_payload_for_privacy_leaks(b, "brief_v2_latest.json"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

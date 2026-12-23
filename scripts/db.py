@@ -109,6 +109,32 @@ CREATE TABLE IF NOT EXISTS source_health (
     items_count INTEGER NOT NULL DEFAULT 0,
     note TEXT
 );
+
+CREATE TABLE IF NOT EXISTS daily_briefs_v2 (
+    brief_date TEXT PRIMARY KEY,
+    generated_at TEXT NOT NULL,
+    headline TEXT NOT NULL,
+    payload_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS research_hypotheses (
+    hypothesis_id TEXT PRIMARY KEY,
+    first_proposed_date TEXT NOT NULL,
+    status TEXT NOT NULL,
+    last_updated_date TEXT NOT NULL,
+    last_signature TEXT NOT NULL,
+    payload_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS hypothesis_updates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    hypothesis_id TEXT NOT NULL,
+    update_date TEXT NOT NULL,
+    prev_status TEXT,
+    new_status TEXT NOT NULL,
+    change_summary TEXT NOT NULL,
+    recorded_at TEXT NOT NULL
+);
 """
 
 
@@ -142,7 +168,13 @@ def upsert_intelligence(conn: sqlite3.Connection, rec: dict[str, Any]) -> str:
         rec = dict(rec)
         rec["first_seen_at"] = first_seen
         old_payload = json.loads(row["payload_json"])
-        if old_payload.get("summary") == rec.get("summary") and old_payload.get("title") == rec.get("title") and old_payload.get("related_sources") == rec.get("related_sources"):
+        if (
+            old_payload.get("summary") == rec.get("summary")
+            and old_payload.get("title") == rec.get("title")
+            and old_payload.get("related_sources") == rec.get("related_sources")
+            and old_payload.get("claim_status") == rec.get("claim_status")
+            and old_payload.get("verification_status") == rec.get("verification_status")
+        ):
             return "unchanged"
         version = int(row["version"]) + 1
         rec["version"] = version
@@ -374,3 +406,110 @@ def load_all_discoveries(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 def load_all_brief_dates(conn: sqlite3.Connection) -> list[str]:
     rows = conn.execute("SELECT brief_date FROM daily_briefs ORDER BY brief_date DESC").fetchall()
     return [r["brief_date"] for r in rows]
+
+
+def upsert_daily_brief_v2(conn: sqlite3.Connection, brief: dict[str, Any]) -> None:
+    """Saves immutable-by-date V2 evening brief snapshot."""
+    conn.execute(
+        """
+        INSERT INTO daily_briefs_v2 (brief_date, generated_at, headline, payload_json)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(brief_date) DO UPDATE SET
+            generated_at=excluded.generated_at,
+            headline=excluded.headline,
+            payload_json=excluded.payload_json
+        """,
+        (
+            brief["brief_date"],
+            brief["generated_at"],
+            brief.get("editorial_headline", {}).get("title", ""),
+            json.dumps(brief, ensure_ascii=False),
+        ),
+    )
+
+
+def load_all_brief_v2_dates(conn: sqlite3.Connection) -> list[str]:
+    rows = conn.execute("SELECT brief_date FROM daily_briefs_v2 ORDER BY brief_date DESC").fetchall()
+    return [r["brief_date"] for r in rows]
+
+
+def load_previous_brief_v2(conn: sqlite3.Connection, current_date: str) -> dict[str, Any] | None:
+    row = conn.execute(
+        "SELECT payload_json FROM daily_briefs_v2 WHERE brief_date < ? ORDER BY brief_date DESC LIMIT 1",
+        (current_date,),
+    ).fetchone()
+    return json.loads(row["payload_json"]) if row else None
+
+
+def upsert_research_hypothesis(
+    conn: sqlite3.Connection,
+    hyp: dict[str, Any],
+    eval_date: str,
+    signature: str,
+    change_summary: str,
+) -> tuple[bool, list[dict[str, Any]]]:
+    """
+    Persists a cross-date research hypothesis and records append-only status/checklist changes.
+    Returns (changed_today, status_history).
+    """
+    now_iso = datetime.now(timezone.utc).isoformat()
+    hid = hyp["hypothesis_id"]
+    row = conn.execute(
+        "SELECT status, last_updated_date, last_signature FROM research_hypotheses WHERE hypothesis_id = ?",
+        (hid,),
+    ).fetchone()
+
+    changed = False
+    if row is None:
+        changed = True
+        conn.execute(
+            """
+            INSERT INTO research_hypotheses (
+                hypothesis_id, first_proposed_date, status, last_updated_date, last_signature, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (hid, hyp["first_proposed_date"], hyp["status"], eval_date, signature, json.dumps(hyp, ensure_ascii=False)),
+        )
+        conn.execute(
+            """
+            INSERT INTO hypothesis_updates (hypothesis_id, update_date, prev_status, new_status, change_summary, recorded_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (hid, eval_date, None, hyp["status"], change_summary or "首次建立研究假設追蹤", now_iso),
+        )
+    else:
+        prev_sig = row["last_signature"]
+        prev_status = row["status"]
+        if prev_sig != signature:
+            changed = True
+            conn.execute(
+                """
+                UPDATE research_hypotheses
+                SET status=?, last_updated_date=?, last_signature=?, payload_json=?
+                WHERE hypothesis_id=?
+                """,
+                (hyp["status"], eval_date, signature, json.dumps(hyp, ensure_ascii=False), hid),
+            )
+            conn.execute(
+                """
+                INSERT INTO hypothesis_updates (hypothesis_id, update_date, prev_status, new_status, change_summary, recorded_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (hid, eval_date, prev_status, hyp["status"], change_summary or "追蹤條件出現實質變化", now_iso),
+            )
+        else:
+            # Keep last_updated_date unchanged if nothing materially changed;
+            # stay visible on the same day it changed, then collapse automatically on subsequent days.
+            changed = (row["last_updated_date"] == eval_date)
+
+    hist_rows = conn.execute(
+        """
+        SELECT update_date, prev_status, new_status, change_summary
+        FROM hypothesis_updates
+        WHERE hypothesis_id = ?
+        ORDER BY id DESC LIMIT 10
+        """,
+        (hid,),
+    ).fetchall()
+    return changed, [dict(r) for r in hist_rows]
+

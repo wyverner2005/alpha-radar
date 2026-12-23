@@ -293,6 +293,29 @@
       "default": false,
       "description": "是否為系統測試與介面驗證用的範例情報（正式上線後不得混充真實來源）"
     },
+    "claim_status": {
+      "type": "string",
+      "enum": ["verified", "partially_verified", "author_opinion", "social_rumor", "insufficient_data"],
+      "description": "消息真實性獨立分類（與資料格式完整度分離：已查證／部分查證／作者觀點／社群傳聞／資料不足）"
+    },
+    "claim_status_label": {
+      "type": "string",
+      "description": "消息查證狀態中文標籤"
+    },
+    "schema_completeness": {
+      "type": "string",
+      "enum": ["complete", "partial_normalized", "minimal"],
+      "description": "資料格式完整度（與消息真偽完全分開管理，不因缺選填欄位將真實消息誤標為 data_missing）"
+    },
+    "missing_optional_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "原始來源未提供之選填欄位清單（透明記錄，絕不虛構補齊）"
+    },
+    "confidence_is_estimated": {
+      "type": "boolean",
+      "default": false
+    },
     "data_missing_note": {
       "type": ["string", "null"],
       "description": "若來源無法取得或僅有部分資訊，明確標示缺失原因，禁止虛構"

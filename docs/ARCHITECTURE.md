@@ -98,3 +98,28 @@
 1. **台美股 1H 歷史覆蓋率**：Market Radar 預先快取全市場前 220 強領袖股之 `1H` K 線；針對新入選但未在快取內的標的，前端自動透過 RS Stock Proxy (`rs-stock-proxy.wyverner2005.workers.dev`) 即時補抓，亦可執行 `python3 scripts/update_alpha_radar.py --backfill-1h`。無法取得時誠實標示缺漏，絕不補假 K 線。
 2. **社群平台反爬蟲與授權限制（X / Threads / Vocus / Substack）**：不在 GitHub Actions 內寫死未授權爬蟲或 Cookie；改採各 AI 依授權產出結構化 JSON + 手動匯入替代方案。
 3. **跨來源領先性統計樣本數**：需累積至少 30 個交易日以上之真實首次發現紀錄，來源領先/落後統計才具統計顯著性；目前系統已建立不可回溯 SQLite 欄位開始累積。
+
+---
+
+## 9. Alpha Radar V2 晚報架構升級（V2 Preview：`/v2/`）
+
+### 9.1 產品定位與三站分工
+- **Market Radar**：市場量化、板塊輪動、資金流向完整排名。
+- **Alpha Radar V2**：每天晚上五分鐘的**私人金融研究晚報**（市場故事、概念精讀、X 社群敘事、資金輪動提醒、預設縮合延遲載入 K 線、跨日研究假設追蹤）。
+- **RS Scanner**：技術結構、偏好走勢、交易執行前篩選。
+
+### 9.2 V2 核心資料與後端升級
+1. **格式完整度與消息查證狀態分離（`scripts/normalizer.py`）**：
+   - 獨立記錄 `schema_completeness`（`complete` / `partial_normalized` / `minimal` + `missing_optional_fields`）與 `claim_status`（`verified` / `partially_verified` / `author_opinion` / `social_rumor` / `insufficient_data`）。
+   - 徹底解決 Grok X 情報因缺少選填陣列而被誤標為 `data_missing` 的問題，且**絕不為通過驗證而虛構缺失欄位**。
+2. **V2 晚報資料引擎（`scripts/brief_v2_builder.py` → `site/data/brief_v2_latest.json` & `briefs_v2/YYYY-MM-DD.json`）**：
+   - 輸出 10 個結構化欄位：`editorial_headline`、`market_stories`、`featured_insights`（含 `flow_chain` / `comparison_matrix` 圖解）、`social_highlights`、`rotation_alerts`、`consensus_divergence`、`chart_candidates`、`research_tracker`、`changes_since_yesterday`、`source_freshness`。
+   - 支援 Muse 以 `inbox/incoming/YYYY-MM-DD_editorial_v2.json` 進行選題與文字覆寫，同時維持所有量化指標、K 線結構驗證與假設勾選由 Python 確定性計算。
+3. **跨日期研究假設追蹤（SQLite `research_hypotheses` + `hypothesis_updates` + `config/research_hypotheses.json`）**：
+   - 每日依真實 1D／1H K 線與法人數據自動比對勾選條件，僅在狀態或勾選結果出現實質變化時推上晚報首頁，其餘自動縮合保留歷史查詢。
+4. **強健版延遲載入 K 線引擎（`site/v2/kline-v2.js`）**：
+   - 首頁「06 今晚值得打開的圖」預設全部縮合，點擊展開才載入；具備請求去重、指數退避重試、單圖來源標籤、單圖錯誤隔離與重試按鈕、手機端大／小週期切換與一鍵全部收合。
+5. **每日 Asia/Taipei 協作節奏（無重複排程）**：
+   - **20:00 TST**：GPT（大叔美股＋量化反方）、Grok（X 社群敘事）、Gemini（YouTube/Podcast＋基本面與供應鏈）。
+   - **21:00 TST**：Muse（Vocus/Meta＋Drive 整合＋晚報選題與發布；詳見 `docs/prompt_muse_v2_2100.md`）。
+

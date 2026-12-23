@@ -49,6 +49,8 @@ from schema_validator import (
     validate_ai_research_report,
     validate_intelligence_record,
 )
+from brief_v2_builder import build_evening_brief_v2
+from normalizer import normalize_intelligence_record
 from trend_scorer import backtest_first_discovery, evaluate_trend_quality
 from youtube_sync import sync_youtube_channels
 
@@ -193,12 +195,13 @@ def run_pipeline(
             for obj in items:
                 if not isinstance(obj, dict):
                     continue
-                if "intelligence_id" in obj:
-                    ok, errs = validate_intelligence_record(obj)
+                if "intelligence_id" in obj or ("source_platform" in obj and "title" in obj and "report_id" not in obj):
+                    norm_obj = normalize_intelligence_record(obj)
+                    ok, errs = validate_intelligence_record(norm_obj)
                     if ok:
-                        raw_intel.append(obj)
+                        raw_intel.append(norm_obj)
                     else:
-                        validation_errors.append(f"{fpath.name} ({obj.get('intelligence_id')}): {'; '.join(errs)}")
+                        validation_errors.append(f"{fpath.name} ({norm_obj.get('intelligence_id')}): {'; '.join(errs)}")
                 elif "report_id" in obj and "analyst_ai" in obj:
                     ok, errs = validate_ai_research_report(obj)
                     if ok:
@@ -319,10 +322,24 @@ def run_pipeline(
             seen_keys.add(k)
             selected_keys.append(k)
 
-    # Priority 1: Always include 7765 (benchmark case study) + all intelligence-linked symbols
+    # Priority 1: Always include 7765 (benchmark case study) + intelligence-linked + AI research theses + tracked hypothesis symbols
     _add_candidate("TW", "7765")
     for k in sorted(intel_by_sym.keys()):
         _add_candidate(k[0], k[1])
+    for rep in (gpt_report, gemini_report):
+        for st in (rep or {}).get("stock_theses", []):
+            if st.get("market") and st.get("symbol"):
+                _add_candidate(st["market"], st["symbol"])
+    hyp_cfg_path = ROOT / "config" / "research_hypotheses.json"
+    if hyp_cfg_path.exists():
+        try:
+            for h in json.loads(hyp_cfg_path.read_text(encoding="utf-8")).get("hypotheses", []):
+                for sref in h.get("symbols", []):
+                    if ":" in sref:
+                        hm, hs = sref.split(":", 1)
+                        _add_candidate(hm, hs)
+        except Exception:
+            pass
 
     # Priority 2: Pure-technical TW preferred trend leaders (even with zero social intelligence!)
     for s, tq in scored_tw:
@@ -968,12 +985,34 @@ def run_pipeline(
         "archive": all_public_research[:20],
     }
 
+    # 12.5 Build V2 Evening Brief (市場五分鐘 V2) & Cross-Date Research Tracker
+    brief_v2 = build_evening_brief_v2(
+        conn=conn,
+        now_tst=now_tst,
+        all_public_intel=all_public_intel,
+        gpt_report=gpt_report,
+        gemini_report=gemini_report,
+        mr_tw=mr_tw,
+        mr_us=mr_us,
+        mr_global=mr_global,
+        rs_events=rs_events,
+        opportunities=opportunities,
+        tw_charts=tw_charts,
+        us_charts=us_charts,
+        source_health=source_health,
+        incoming_dir=INCOMING_DIR,
+    )
+    conn.commit()
+    v2_brief_date = brief_v2["brief_date"]
+
     # 13. Build Manifest & Pre-Publish Privacy Check
     manifest = {
-        "version": "1.0.0",
+        "version": "2.0.0",
         "generated_at_tst": now_tst.isoformat(timespec="seconds"),
         "latest_brief_date": brief_date,
+        "latest_brief_v2_date": v2_brief_date,
         "available_brief_dates": db_mod.load_all_brief_dates(conn),
+        "available_brief_v2_dates": db_mod.load_all_brief_v2_dates(conn),
         "market_radar_dates": {"tw": mr_tw.get("as_of_date"), "us": mr_us.get("as_of_date"), "global": mr_global.get("as_of_date")},
         "intraday_1h_coverage": {"tw": tw_1h_cov, "us": us_1h_cov},
         "counts": {
@@ -992,6 +1031,7 @@ def run_pipeline(
         "validation_warnings": validation_errors,
         "links": {
             "alpha_radar": "https://wyverner2005.github.io/alpha-radar/",
+            "alpha_radar_v2": "https://wyverner2005.github.io/alpha-radar/v2/",
             "market_radar": "https://wyverner2005.github.io/market-radar/",
             "rs_scanner": "https://wyverner2005.github.io/knowledge-planet/trading-in-the-zone/rs_30m_4h_1d.html",
             "mr_charts_base": MR_BASE_URL + "/charts",
@@ -1003,6 +1043,13 @@ def run_pipeline(
         SITE_DATA / "manifest.json": manifest,
         SITE_DATA / "brief_latest.json": daily_brief,
         SITE_DATA / "briefs" / f"{brief_date}.json": daily_brief,
+        SITE_DATA / "brief_v2_latest.json": brief_v2,
+        SITE_DATA / "briefs_v2" / f"{v2_brief_date}.json": brief_v2,
+        SITE_DATA / "research_tracker.json": {
+            "generated_at": now_tst.isoformat(timespec="seconds"),
+            "brief_date": v2_brief_date,
+            **brief_v2["research_tracker"],
+        },
         SITE_DATA / "opportunities.json": {"generated_at": now_tst.isoformat(timespec="seconds"), "trend_config": trend_cfg, "items": opportunities},
         SITE_DATA / "narratives.json": {"generated_at": now_tst.isoformat(timespec="seconds"), "items": narratives_out},
         SITE_DATA / "research.json": research_payload,
