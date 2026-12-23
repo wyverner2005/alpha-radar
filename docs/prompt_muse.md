@@ -9,8 +9,8 @@ Alpha Radar 採 Data-Driven Architecture：你**不需要修改 HTML/CSS/JS**，
 【你的負責範圍】
 1. 每日 07:30 / 22:00 TST：整理 Facebook、Threads、Instagram 具研究價值的市場討論。
 2. 新發布事件觸發（不重複處理歷史集數／文章）：
-   - 股癌 Podcast（輸出至 `Alpha Radar/03_Podcast/YYYY-MM-DD_podcast_gooaye.json`）
-   - 韭菜畢業班 Podcast / YouTube（輸出至 `Alpha Radar/04_YouTube/YYYY-MM-DD_youtube_leek.json`）
+   - YouTube `@Gooaye`（股癌）與 `@unclestock`（韭菜畢業班-叔叔）：`scripts/update_alpha_radar.py` 已自動透過官方 RSS 偵測新片並產出基本紀錄於 `inbox/incoming/*_youtube_*.json`（並備份至 `04_YouTube/`）；Muse 只需針對有深度語音內容的新集數補入 `summary`、`media_meta.timestamps` 時間戳記跳轉與正反觀點，系統絕不覆寫已補齊集數。
+   - 股癌 Podcast 補充筆記（輸出至 `Alpha Radar/03_Podcast/YYYY-MM-DD_podcast_gooaye.json`）
    - Vocus 摩股資本、Vocus 邏輯投資與其他授權訂閱文章（輸出至 `Alpha Radar/05_Vocus/YYYY-MM-DD_vocus_<author>.json`）
 3. 整合 Grok (`01_Grok_X/`)、GPT (`06_Substack/`, `07_GPT_Research/`)、Gemini (`08_Gemini_Research/`) 與手動素材 (`12_Manual_Input/`)，執行網站更新。
 

@@ -1,0 +1,316 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261221_yt__8vqk3dd-ha",
+    "source_platform": "YouTube",
+    "source_account": "韭菜畢業班-叔叔 Uncle_Stock",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=_8Vqk3dD-hA",
+    "published_at": "2026-12-21T09:45:16+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "TW",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@unclestock] 營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的",
+    "summary": "【YouTube 新集數自動偵測】韭菜畢業班-叔叔 Uncle_Stock 發布《營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的》。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：韭菜畢業班-叔叔 Uncle_Stock《營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的》（發布於 2026-12-21）",
+        "metric_value": 533,
+        "as_of": "2026-12-21",
+        "source_ref": "https://www.youtube.com/watch?v=_8Vqk3dD-hA"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "episode_number": "",
+      "episode_title": "營收371億、股價卻腰斬？Labubu 泡沫是怎麼破的",
+      "duration_sec": 533,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261221_yt_e-nakvb6alw",
+    "source_platform": "YouTube",
+    "source_account": "韭菜畢業班-叔叔 Uncle_Stock",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=e-NAKVb6Alw",
+    "published_at": "2026-12-21T09:21:22+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "TW",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@unclestock] 外資今天買超什麼股票？",
+    "summary": "【YouTube 新集數自動偵測】韭菜畢業班-叔叔 Uncle_Stock 發布《外資今天買超什麼股票？》。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：外資今天買超什麼股票？"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：韭菜畢業班-叔叔 Uncle_Stock《外資今天買超什麼股票？》（發布於 2026-12-21）",
+        "metric_value": 78,
+        "as_of": "2026-12-21",
+        "source_ref": "https://www.youtube.com/watch?v=e-NAKVb6Alw"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《外資今天買超什麼股票？》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "episode_number": "",
+      "episode_title": "外資今天買超什麼股票？",
+      "duration_sec": 78,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261220_yt_zgjsx1tgz_a",
+    "source_platform": "YouTube",
+    "source_account": "韭菜畢業班-叔叔 Uncle_Stock",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=ZgjsX1tGZ_A",
+    "published_at": "2026-12-20T06:00:01+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "US",
+    "exchange": "NASDAQ",
+    "symbol": "MU",
+    "tradingview_symbol": "NASDAQ:MU",
+    "company_name": "Micron Technology",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [
+      "AI伺服器",
+      "記憶體",
+      "機器人"
+    ],
+    "title": "[@unclestock] EP285 | 外資換方向，法人買什麼 ？",
+    "summary": "【YouTube 官方集數議程自動擷取】韭菜畢業班-叔叔 Uncle_Stock《EP285 | 外資換方向，法人買什麼 ？》官方說明欄重點：美光財報；DDR4 現貨轉跌、合約價仍在高檔，台股記憶體要觀察什麼？；NVIDIA 為何強彈？；台美股目前金流；工業電腦的訂單與毛利怎麼看？。（尚未載入完整逐字稿，可點擊原始連結收看或由 Muse 補充時間戳記與深度論點）",
+    "key_claims": [
+      "美光財報",
+      "DDR4 現貨轉跌、合約價仍在高檔，台股記憶體要觀察什麼？",
+      "NVIDIA 為何強彈？",
+      "台美股目前金流",
+      "工業電腦的訂單與毛利怎麼看？"
+    ],
+    "catalysts": [
+      "美光財報",
+      "DDR4 現貨轉跌、合約價仍在高檔，台股記憶體要觀察什麼？",
+      "NVIDIA 為何強彈？",
+      "工業電腦的訂單與毛利怎麼看？"
+    ],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：韭菜畢業班-叔叔 Uncle_Stock《EP285 | 外資換方向，法人買什麼 ？》（發布於 2026-12-20）",
+        "metric_value": 1182,
+        "as_of": "2026-12-20",
+        "source_ref": "https://www.youtube.com/watch?v=ZgjsX1tGZ_A"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "美光財報",
+      "DDR4 現貨轉跌、合約價仍在高檔，台股記憶體要觀察什麼？",
+      "NVIDIA 為何強彈？",
+      "台美股目前金流"
+    ],
+    "confidence": 0.8,
+    "verification_status": "partially_verified",
+    "related_symbols": [
+      {
+        "symbol": "NVDA",
+        "market": "US",
+        "exchange": "NASDAQ",
+        "tradingview_symbol": "NASDAQ:NVDA",
+        "company_name": "NVIDIA",
+        "role": "mentioned"
+      }
+    ],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "episode_number": "EP285",
+      "episode_title": "EP285 | 外資換方向，法人買什麼 ？",
+      "duration_sec": 1182,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "已擷取官方 RSS 標題與說明欄議程；語音逐字稿與各段時間戳記待 Muse 補充。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261217_yt_u_h6fd-zpc4",
+    "source_platform": "YouTube",
+    "source_account": "韭菜畢業班-叔叔 Uncle_Stock",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=U_h6Fd-ZPC4",
+    "published_at": "2026-12-17T00:00:26+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "TW",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@unclestock] EP284 | 跌這麼多了，現在攤平對嗎？大跌時最常做錯的3件事",
+    "summary": "【YouTube 官方集數議程自動擷取】韭菜畢業班-叔叔 Uncle_Stock《EP284 | 跌這麼多了，現在攤平對嗎？大跌時最常做錯的3件事》官方說明欄重點：恐慌賣股前，如何做好最壞打算？；主動式 ETF 與正二，為什麼不能用同一套思路？；分批進場與現金預留怎麼安排？；小皮蛋你是不是又想搶反彈；聽眾 QA。（尚未載入完整逐字稿，可點擊原始連結收看或由 Muse 補充時間戳記與深度論點）",
+    "key_claims": [
+      "恐慌賣股前，如何做好最壞打算？",
+      "主動式 ETF 與正二，為什麼不能用同一套思路？",
+      "分批進場與現金預留怎麼安排？",
+      "小皮蛋你是不是又想搶反彈",
+      "聽眾 QA"
+    ],
+    "catalysts": [
+      "小皮蛋你是不是又想搶反彈"
+    ],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：韭菜畢業班-叔叔 Uncle_Stock《EP284 | 跌這麼多了，現在攤平對嗎？大跌時最常做錯的3件事》（發布於 2026-12-17）",
+        "metric_value": 1308,
+        "as_of": "2026-12-17",
+        "source_ref": "https://www.youtube.com/watch?v=U_h6Fd-ZPC4"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "恐慌賣股前，如何做好最壞打算？",
+      "主動式 ETF 與正二，為什麼不能用同一套思路？",
+      "分批進場與現金預留怎麼安排？",
+      "小皮蛋你是不是又想搶反彈"
+    ],
+    "confidence": 0.8,
+    "verification_status": "partially_verified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "episode_number": "EP284",
+      "episode_title": "EP284 | 跌這麼多了，現在攤平對嗎？大跌時最常做錯的3件事",
+      "duration_sec": 1308,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "已擷取官方 RSS 標題與說明欄議程；語音逐字稿與各段時間戳記待 Muse 補充。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261216_yt_wtmz9_drrak",
+    "source_platform": "YouTube",
+    "source_account": "韭菜畢業班-叔叔 Uncle_Stock",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=wtMz9_dRRak",
+    "published_at": "2026-12-16T07:25:21+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "TW",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@unclestock] 台股暴漲2000點原因為何？",
+    "summary": "【YouTube 新集數自動偵測】韭菜畢業班-叔叔 Uncle_Stock 發布《台股暴漲2000點原因為何？》。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：台股暴漲2000點原因為何？"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：韭菜畢業班-叔叔 Uncle_Stock《台股暴漲2000點原因為何？》（發布於 2026-12-16）",
+        "metric_value": 56,
+        "as_of": "2026-12-16",
+        "source_ref": "https://www.youtube.com/watch?v=wtMz9_dRRak"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《台股暴漲2000點原因為何？》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "episode_number": "",
+      "episode_title": "台股暴漲2000點原因為何？",
+      "duration_sec": 56,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  }
+]

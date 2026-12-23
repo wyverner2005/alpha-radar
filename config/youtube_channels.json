@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "description": "Alpha Radar YouTube 追蹤頻道清單（事件驅動：依 video_id 增量同步，不重複處理舊影片，不需付費 API Key）",
+  "max_entries_per_channel": 5,
+  "fetch_watch_metadata": true,
+  "channels": [
+    {
+      "id": "youtube_gooaye",
+      "handle": "@Gooaye",
+      "channel_id": "UC23rnlQU_qE3cec9x709peA",
+      "show_name": "Gooaye 股癌",
+      "channel_url": "https://www.youtube.com/@Gooaye",
+      "default_market": "CROSS_MARKET",
+      "source_platform": "YouTube",
+      "reporter_ai": "Muse",
+      "reliability_weight": 0.85,
+      "sponsor_cutoff_markers": [
+        "本集節目由",
+        "股癌傳送門",
+        "折扣碼",
+        "優惠代碼",
+        "優惠碼",
+        "贊助播出",
+        "眠豆腐",
+        "Saily",
+        "NordVPN",
+        "Travel Blue",
+        "善存",
+        "忘憂家居"
+      ]
+    },
+    {
+      "id": "youtube_unclestock",
+      "handle": "@unclestock",
+      "channel_id": "UCtnyKmJ_F2iO3_MObmY8u1w",
+      "show_name": "韭菜畢業班-叔叔 Uncle_Stock",
+      "channel_url": "https://www.youtube.com/@unclestock",
+      "default_market": "TW",
+      "source_platform": "YouTube",
+      "reporter_ai": "Muse",
+      "reliability_weight": 0.82,
+      "sponsor_cutoff_markers": [
+        "---------------",
+        "還在煩惱族群起漲",
+        "叔叔送聖誕大禮",
+        "免費用戶可直接試用",
+        "立即下載",
+        "App Store"
+      ]
+    }
+  ]
+}

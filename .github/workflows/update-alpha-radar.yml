@@ -52,11 +52,12 @@ jobs:
       - name: Run automated verification tests
         run: python3 -m unittest discover -s scripts/tests -v
 
-      - name: Commit updated site/data JSON if changed
+      - name: Commit updated site/data and synced YouTube feeds if changed
         run: |
           git config user.name "Alpha Radar Bot"
           git config user.email "actions@users.noreply.github.com"
           git add site/data
+          git add inbox/incoming/*_youtube_*.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): scheduled Alpha Radar update $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push

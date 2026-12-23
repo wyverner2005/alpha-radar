@@ -23,7 +23,7 @@
 
 ### Step 2：執行統一更新入口（單一指令完成全部確定性工作）
 ```bash
-# 基本執行（讀取 inbox/incoming/ + 同步最新 Market Radar & RS Scanner）
+# 基本執行（自動同步 YouTube @Gooaye & @unclestock RSS + 讀取 inbox/incoming/ + 同步最新 Market Radar & RS Scanner）
 python3 scripts/update_alpha_radar.py
 
 # 若環境已登入 gdrive CLI，自動同步 Drive 公開安全資料夾
@@ -31,7 +31,12 @@ python3 scripts/update_alpha_radar.py --sync-drive
 
 # 若需針對新入選且缺少 1H K 線的候選標的即時補抓 1H 行情
 python3 scripts/update_alpha_radar.py --sync-drive --backfill-1h
+
+# 若離線測試不想呼叫 YouTube RSS
+python3 scripts/update_alpha_radar.py --skip-youtube
 ```
+
+> **YouTube 自動事件驅動同步**：[`config/youtube_channels.json`](../config/youtube_channels.json) 已註冊 `@Gooaye`（股癌）與 `@unclestock`（韭菜畢業班-叔叔），每次執行都會自動偵測新集數並輸出至 `inbox/incoming/YYYY-MM-DD_youtube_*.json`，已存在集數絕不覆寫（方便 Muse 後續補入語音重點與時間戳記）。未來新增 YouTube 頻道只需在 `config/youtube_channels.json` 加一筆即可。
 
 此指令會自動完成：
 1. 驗證每筆 JSON 符合 `schema/intelligence.schema.json` / `ai_research.schema.json`

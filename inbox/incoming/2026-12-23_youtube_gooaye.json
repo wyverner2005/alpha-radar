@@ -1,0 +1,282 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261219_yt_okdii8g-uvo",
+    "source_platform": "YouTube",
+    "source_account": "Gooaye 股癌",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=okDII8G-uvo",
+    "published_at": "2026-12-19T07:30:22+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "CROSS_MARKET",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@Gooaye] EP724 | 🌧",
+    "summary": "【YouTube 新集數自動偵測】Gooaye 股癌 發布《EP724 | 🌧》（官方簡介：最美的不是下雨天）。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：EP724 | 🌧 — 最美的不是下雨天"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：Gooaye 股癌《EP724 | 🌧》（發布於 2026-12-19）",
+        "metric_value": 3203,
+        "as_of": "2026-12-19",
+        "source_ref": "https://www.youtube.com/watch?v=okDII8G-uvo"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《EP724 | 🌧》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "Gooaye 股癌",
+      "episode_number": "EP724",
+      "episode_title": "EP724 | 🌧",
+      "duration_sec": 3203,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261216_yt_asiyspx1-yi",
+    "source_platform": "YouTube",
+    "source_account": "Gooaye 股癌",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=AsiyspX1-YI",
+    "published_at": "2026-12-16T08:41:13+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "CROSS_MARKET",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@Gooaye] EP723 | 🦴",
+    "summary": "【YouTube 新集數自動偵測】Gooaye 股癌 發布《EP723 | 🦴》（官方簡介：吋幾支）。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：EP723 | 🦴 — 吋幾支"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：Gooaye 股癌《EP723 | 🦴》（發布於 2026-12-16）",
+        "metric_value": 3167,
+        "as_of": "2026-12-16",
+        "source_ref": "https://www.youtube.com/watch?v=AsiyspX1-YI"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《EP723 | 🦴》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "Gooaye 股癌",
+      "episode_number": "EP723",
+      "episode_title": "EP723 | 🦴",
+      "duration_sec": 3167,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261212_yt_n0l3iqdl2jg",
+    "source_platform": "YouTube",
+    "source_account": "Gooaye 股癌",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=n0L3iqDL2jg",
+    "published_at": "2026-12-12T07:51:24+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "CROSS_MARKET",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@Gooaye] EP722 | 🦦",
+    "summary": "【YouTube 新集數自動偵測】Gooaye 股癌 發布《EP722 | 🦦》（官方簡介：輸到怕了）。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：EP722 | 🦦 — 輸到怕了"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：Gooaye 股癌《EP722 | 🦦》（發布於 2026-12-12）",
+        "metric_value": 3093,
+        "as_of": "2026-12-12",
+        "source_ref": "https://www.youtube.com/watch?v=n0L3iqDL2jg"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《EP722 | 🦦》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "Gooaye 股癌",
+      "episode_number": "EP722",
+      "episode_title": "EP722 | 🦦",
+      "duration_sec": 3093,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261209_yt_qogoabknphy",
+    "source_platform": "YouTube",
+    "source_account": "Gooaye 股癌",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=qOGoAbKnPHY",
+    "published_at": "2026-12-09T08:15:02+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "CROSS_MARKET",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@Gooaye] EP721 | 🌵",
+    "summary": "【YouTube 新集數自動偵測】Gooaye 股癌 發布《EP721 | 🌵》（官方簡介：爸，我看看就好）。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：EP721 | 🌵 — 爸，我看看就好"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：Gooaye 股癌《EP721 | 🌵》（發布於 2026-12-09）",
+        "metric_value": 3066,
+        "as_of": "2026-12-09",
+        "source_ref": "https://www.youtube.com/watch?v=qOGoAbKnPHY"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《EP721 | 🌵》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "Gooaye 股癌",
+      "episode_number": "EP721",
+      "episode_title": "EP721 | 🌵",
+      "duration_sec": 3066,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  },
+  {
+    "schema_version": "1.0.0",
+    "intelligence_id": "intel_20261205_yt_43zjca2su3q",
+    "source_platform": "YouTube",
+    "source_account": "Gooaye 股癌",
+    "source_type": "youtube_video",
+    "source_url": "https://www.youtube.com/watch?v=43zjCA2sU3Q",
+    "published_at": "2026-12-05T09:18:37+00:00",
+    "collected_at": "2026-12-23T16:23:07+08:00",
+    "first_seen_at": "2026-12-23T16:23:07+08:00",
+    "reporter_ai": "Muse",
+    "market": "CROSS_MARKET",
+    "exchange": "MULTI",
+    "symbol": "",
+    "tradingview_symbol": "",
+    "company_name": "",
+    "sector": [],
+    "sub_industry": [],
+    "themes": [],
+    "title": "[@Gooaye] EP720 | 🌰",
+    "summary": "【YouTube 新集數自動偵測】Gooaye 股癌 發布《EP720 | 🌰》（官方簡介：我認得這些渣男）。此集官方說明欄未列出文字重點且無公開字幕軌，系統依防虛構原則僅登錄真實發布資訊，待 Muse 補入節目重點與時間戳記。",
+    "key_claims": [
+      "官方發布新集數：EP720 | 🌰 — 我認得這些渣男"
+    ],
+    "catalysts": [],
+    "bullish_thesis": [],
+    "bearish_thesis": [],
+    "risks": [],
+    "evidence": [
+      {
+        "fact_type": "raw_fact",
+        "statement": "YouTube 官方 Atom RSS 發布紀錄：Gooaye 股癌《EP720 | 🌰》（發布於 2026-12-05）",
+        "metric_value": 3048,
+        "as_of": "2026-12-05",
+        "source_ref": "https://www.youtube.com/watch?v=43zjCA2sU3Q"
+      }
+    ],
+    "ai_extension": null,
+    "follow_up_items": [
+      "待 Muse 聽取《EP720 | 🌰》後補充提及標的、重點時間戳記與正反觀點"
+    ],
+    "confidence": 0.72,
+    "verification_status": "unverified",
+    "related_symbols": [],
+    "related_sources": [],
+    "media_meta": {
+      "show_name": "Gooaye 股癌",
+      "episode_number": "EP720",
+      "episode_title": "EP720 | 🌰",
+      "duration_sec": 3048,
+      "timestamps": []
+    },
+    "access_level": "public",
+    "is_demo": false,
+    "data_missing_note": "YouTube 官方說明欄不含節目議程且未提供公開字幕軌，禁止 AI 猜測內容；待 Muse 聽取或匯入逐字稿後更新。"
+  }
+]

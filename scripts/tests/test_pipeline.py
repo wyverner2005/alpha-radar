@@ -193,6 +193,35 @@ class TestAlphaRadarPipeline(unittest.TestCase):
             leaks = scan_payload_for_privacy_leaks(json.loads(p.read_text(encoding="utf-8")), fname)
             self.assertEqual(leaks, [], f"Privacy leak in {fname}: {leaks}")
 
+    def test_youtube_sync_parsing_and_matching(self):
+        from youtube_sync import clean_description, extract_timestamps_from_text, match_entities_and_themes
+        taxonomy = json.loads((ROOT / "config" / "taxonomy.json").read_text(encoding="utf-8"))
+        desc = (
+            "錄製時間 : 2026/12/19 16:00\n"
+            "- 美光財報\n"
+            "- DDR4 現貨轉跌、合約價仍在高檔，台股記憶體要觀察什麼？\n"
+            "- NVIDIA 為何強彈？\n"
+            "05:10 美光與 DDR4 記憶體重點\n"
+            "---------------\n"
+            "免費用戶可直接試用 APP 專業版\n"
+        )
+        cleaned, bullets = clean_description(desc, ["---------------", "免費用戶可直接試用"])
+        self.assertNotIn("APP 專業版", cleaned)
+        self.assertEqual(len(bullets), 3)
+
+        ts = extract_timestamps_from_text(desc, "https://www.youtube.com/watch?v=ZgjsX1tGZ_A")
+        self.assertEqual(len(ts), 1)
+        self.assertEqual(ts[0]["seconds"], 310)
+        self.assertIn("t=310s", ts[0]["jump_url"])
+
+        syms, themes = match_entities_and_themes("力旺怎麼了？\n" + cleaned, taxonomy)
+        sym_codes = {s["symbol"] for s in syms}
+        self.assertIn("3529", sym_codes)
+        self.assertIn("MU", sym_codes)
+        self.assertIn("NVDA", sym_codes)
+        self.assertIn("記憶體", themes)
+        self.assertIn("AI伺服器", themes)
+
 
 if __name__ == "__main__":
     unittest.main()

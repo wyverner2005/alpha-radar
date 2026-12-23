@@ -50,6 +50,7 @@ from schema_validator import (
     validate_intelligence_record,
 )
 from trend_scorer import backtest_first_discovery, evaluate_trend_quality
+from youtube_sync import sync_youtube_channels
 
 SITE_DATA = ROOT / "site" / "data"
 DB_PATH = ROOT / "data" / "alpha_radar.sqlite"
@@ -152,7 +153,12 @@ def _build_ai_cross_synthesis(gpt_report: dict | None, gemini_report: dict | Non
     }
 
 
-def run_pipeline(sync_drive: bool = False, include_demo: bool = False, backfill_1h: bool = False) -> dict[str, Any]:
+def run_pipeline(
+    sync_drive: bool = False,
+    include_demo: bool = False,
+    backfill_1h: bool = False,
+    sync_youtube: bool = True,
+) -> dict[str, Any]:
     now_utc = datetime.now(timezone.utc)
     now_tst = now_utc.astimezone(timezone(timedelta(hours=8)))
     today_str = now_tst.strftime("%Y-%m-%d")
@@ -162,8 +168,15 @@ def run_pipeline(sync_drive: bool = False, include_demo: bool = False, backfill_
     sources_cfg = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
     sym_to_themes, theme_by_name = _extract_symbol_themes(taxonomy)
 
-    # 1. Optional Google Drive sync
+    # 1. Optional Google Drive sync & Event-driven YouTube RSS sync (@Gooaye, @unclestock)
     drive_report = pull_public_safe_from_drive(INCOMING_DIR) if sync_drive else {"synced": False, "downloaded": [], "errors": []}
+    if sync_youtube:
+        try:
+            youtube_report = sync_youtube_channels(INCOMING_DIR)
+        except Exception as exc:
+            youtube_report = {"channels": [], "created_files": [], "new_records": 0, "skipped_existing": 0, "errors": [str(exc)]}
+    else:
+        youtube_report = {"channels": [], "created_files": [], "new_records": 0, "skipped_existing": 0, "errors": ["skipped"]}
 
     # 2. Collect incoming intelligence & AI research JSON files
     raw_intel: list[dict[str, Any]] = []
@@ -756,12 +769,11 @@ def run_pipeline(sync_drive: bool = False, include_demo: bool = False, backfill_
             cnt = 1 if rep else 0
             note = f"資料日 {rep.get('market_data_date')}" if rep else "尚未匯入今日研究報告（系統正常降級運行）"
         else:
+            acct_match = src.get("account_match")
             matched = [
                 x for x in all_public_intel
                 if x["source_platform"] == src["platform"]
-                and (src["id"] not in ("vocus_mogu", "vocus_logic") or (
-                    ("摩股" in x["source_account"] if src["id"] == "vocus_mogu" else "邏輯" in x["source_account"])
-                ))
+                and (not acct_match or acct_match in str(x.get("source_account", "")))
             ]
             has_real = any(not x.get("is_demo") for x in matched)
             st = "OK" if has_real else "DEMO" if matched else "MISSING"
@@ -976,6 +988,7 @@ def run_pipeline(sync_drive: bool = False, include_demo: bool = False, backfill_
         },
         "source_health": source_health,
         "drive_sync": drive_report,
+        "youtube_sync": youtube_report,
         "validation_warnings": validation_errors,
         "links": {
             "alpha_radar": "https://wyverner2005.github.io/alpha-radar/",
@@ -1022,6 +1035,7 @@ def run_pipeline(sync_drive: bool = False, include_demo: bool = False, backfill_
         "brief_date": brief_date,
         "stats": stats,
         "counts": manifest["counts"],
+        "youtube_sync": youtube_report,
         "intraday_1h_coverage": manifest["intraday_1h_coverage"],
         "privacy_gate": "PASS (0 leaks)",
         "validation_warnings": validation_errors,
@@ -1033,12 +1047,14 @@ def main() -> None:
     parser.add_argument("--sync-drive", action="store_true", help="從 Google Drive 公開安全子資料夾同步新增 JSON（嚴格略過私人目錄）")
     parser.add_argument("--include-demo", action="store_true", help="納入 inbox/examples/ 中明確標記為展示測試用的情報樣本")
     parser.add_argument("--backfill-1h", action="store_true", help="透過 RS Stock Proxy 針對缺少 1H 行情的候選標的進行即時補抓")
+    parser.add_argument("--skip-youtube", action="store_true", help="略過 YouTube 官方 RSS 自動同步（離線測試用）")
     args = parser.parse_args()
 
     result = run_pipeline(
         sync_drive=args.sync_drive,
         include_demo=args.include_demo,
         backfill_1h=args.backfill_1h,
+        sync_youtube=not args.skip_youtube,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
