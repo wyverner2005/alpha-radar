@@ -11,7 +11,7 @@
   const LS_LOCAL_INTEL_KEY = "alpha_radar_local_intel_v1";
 
   const DEFAULT_PREFS = {
-    webTheme: "light",
+    webTheme: "dark",
     chartTheme: "dark",       // 'dark' (#292c35) | 'cream' (#FAF0E1)
     maType: "SMA",
     maPeriods: [30, 45, 60],
@@ -19,8 +19,8 @@
     mult1: 2.5,
     mult2: 5.0,
     timezone: "Asia/Taipei",
-    chartHeight: 255,
-    cardsPerRow: 2,
+    chartHeight: 320,
+    cardsPerRow: 1,
     chartLayout: "side",      // 'side' | 'stacked'
     chartView: "dual",        // 'dual' | 'single'
     wallMode: "research",     // 'quick' | 'research'
@@ -130,11 +130,15 @@
   }
 
   function applyThemeAndCSSVars() {
-    document.documentElement.setAttribute("data-theme", state.prefs.webTheme || "light");
+    state.prefs.webTheme = "dark";
+    document.documentElement.setAttribute("data-theme", "dark");
     const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeBtn) themeBtn.textContent = state.prefs.webTheme === "dark" ? "淺色" : "深色";
-    document.documentElement.style.setProperty("--chart-h", `${state.prefs.chartHeight || 255}px`);
-    document.documentElement.style.setProperty("--wall-cols", String(state.prefs.cardsPerRow || 2));
+    if (themeBtn) {
+      themeBtn.textContent = state.prefs.chartTheme === "cream" ? "K線：淺色" : "K線：深色";
+      themeBtn.setAttribute("aria-pressed", String(state.prefs.chartTheme === "cream"));
+    }
+    document.documentElement.style.setProperty("--chart-h", `${state.prefs.chartHeight || 320}px`);
+    document.documentElement.style.setProperty("--wall-cols", String(state.prefs.cardsPerRow || 1));
   }
 
   async function fetchAllData() {
@@ -246,7 +250,7 @@
       <div class="editorial-container">
         <section class="brief-hero">
           <div class="hero-eyebrow">
-            <span class="eyebrow-tag">ALPHA RADAR · 每日市場五分鐘 · ${esc(b.brief_date)}</span>
+            <span class="eyebrow-tag">每日市場五分鐘 · ${esc(b.brief_date)}</span>
             <span class="mono" style="font-size:11.5px;">更新時間 ${esc(b.generated_at)} ${b.is_demo_enriched ? " · 含展示測試情報樣本" : ""}</span>
           </div>
           <h1 class="hero-headline">${esc(b.headline)}</h1>
@@ -254,7 +258,7 @@
           <div class="hero-actions">
             <button class="hero-btn" id="copyBriefBtn">📋 複製市場五分鐘全文</button>
             <button class="hero-btn" id="copyTvBriefBtn">📈 複製今日觀察 TradingView 清單</button>
-            <button class="hero-btn" data-goto-tab="wall">🔍 進入機會圖牆 (${state.data.opportunities.length} 檔)</button>
+            <button class="hero-btn hero-primary" data-goto-tab="wall">🔍 進入機會圖牆 (${state.data.opportunities.length} 檔)</button>
           </div>
         </section>
 
@@ -271,7 +275,7 @@
 
         <section class="section-block">
           <div class="section-header">
-            <h2 class="section-title"><span class="section-kicker">01</span>今日市場環境</h2>
+            <h2 class="section-title">今日市場環境</h2>
           </div>
           <div class="env-grid">
             ${envKeys.map(([k, label, pillCls]) => {
@@ -292,7 +296,7 @@
 
         <section class="section-block">
           <div class="section-header">
-            <h2 class="section-title"><span class="section-kicker">02</span>正在形成的市場敘事</h2>
+            <h2 class="section-title">正在形成的市場敘事</h2>
             <span class="muted" style="font-size:12.5px;">點擊任一題材直接展開相關個股雙週期圖牆</span>
           </div>
           <div class="narrative-stages">
@@ -315,7 +319,21 @@
 
         <section class="section-block">
           <div class="section-header">
-            <h2 class="section-title"><span class="section-kicker">03</span>多空觀點（嚴格區分客觀事實與 AI 推論）</h2>
+            <h2 class="section-title">今日優先觀察</h2>
+            <button class="btn btn-sm" data-goto-tab="wall">前往完整機會圖牆 →</button>
+          </div>
+          <div class="wall-grid" style="--wall-cols: 1;">
+            ${(b.priority_watch || []).map((pw) => {
+              const full = oppMap.get(pw.id);
+              if (!full) return "";
+              return renderOppCard(full, true);
+            }).join("")}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">多空觀點</h2>
           </div>
           <div class="dual-col">
             <div class="thesis-box bull">
@@ -337,24 +355,10 @@
           </div>
         </section>
 
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title"><span class="section-kicker">04</span>今日優先觀察標的（直接檢視雙週期 K 線）</h2>
-            <button class="btn btn-sm" data-goto-tab="wall">前往完整機會圖牆 →</button>
-          </div>
-          <div class="wall-grid" style="--wall-cols: 1;">
-            ${(b.priority_watch || []).map((pw) => {
-              const full = oppMap.get(pw.id);
-              if (!full) return "";
-              return renderOppCard(full, true);
-            }).join("")}
-          </div>
-        </section>
-
         <section class="section-block dual-col">
           <div class="soft-card">
             <div class="section-header" style="margin-bottom:8px;">
-              <h2 class="section-title" style="font-size:16px;"><span class="section-kicker">05</span>接下來觀察什麼（可驗證事項）</h2>
+              <h2 class="section-title" style="font-size:16px;">接下來觀察什麼（可驗證事項）</h2>
             </div>
             <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
               ${(b.next_observations || []).map((x) => `<li>${esc(x)}</li>`).join("")}
@@ -362,7 +366,7 @@
           </div>
           <div class="soft-card tinted">
             <div class="section-header" style="margin-bottom:8px;">
-              <h2 class="section-title" style="font-size:16px;"><span class="section-kicker">06</span>昨日情報追蹤（實質變化）</h2>
+              <h2 class="section-title" style="font-size:16px;">昨日情報追蹤（實質變化）</h2>
             </div>
             <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
               ${(b.yesterday_delta || []).map((d) => `<li><strong>${esc(d.category)}：</strong>${esc(d.change)}</li>`).join("")}
@@ -440,7 +444,7 @@
           </div>
           <div class="metrics-cluster">
             <span class="stage-badge ${stageBroken ? "broken" : ""}">${esc(o.trend_stage)}</span>
-            <span class="metric-chip trend" title="獨立偏好走勢評分（滿分 100，獨立於 RS）">Trend ${o.trend_score}</span>
+            <span class="metric-chip trend" title="獨立偏好走勢評分（滿分 100，獨立於 RS）">走勢 ${o.trend_score}</span>
             <span class="metric-chip rs" title="Market Radar 相對強度與 20 日變化">${esc(rsText)}</span>
             <span class="metric-chip intel" title="情報來源強度（獨立顯示，不與技術分混算）">情報 ${o.intel_strength}</span>
             ${sv ? `<span class="metric-chip" style="color:var(--warn);" title="近期日線突兀量 (vol/prevVol)">${sv}</span>` : ""}
@@ -464,6 +468,9 @@
         <div class="why-box">
           <strong>今日關注：</strong>${esc(o.why_today)}
         </div>
+
+        <!-- Charts first: price structure before research details -->
+        ${renderKlinePairHTML(o)}
 
         <!-- Row 4: Source Tags (click to expand summary, timestamps, original URL) -->
         ${(o.source_tags || []).length ? `
@@ -525,9 +532,6 @@
           </div>
         ` : ""}
 
-        <!-- Row 7: Immediate Dual-Timeframe K-Line Charts -->
-        ${renderKlinePairHTML(o)}
-
         <!-- Row 8: Card Action Bar -->
         <div class="opp-footer">
           <div class="filter-group">
@@ -550,6 +554,7 @@
     const stages = ["偏好走勢", "結構升級", "突破後回踩", "趨勢加速", "結構萌芽", "結構破壞"];
 
     return `
+      <div class="wall-heading"><h1>機會圖牆</h1><span class="wall-count">${items.length} 檔符合條件</span></div>
       <div class="wall-toolbar">
         <div class="filter-group">
           ${["ALL", "TW", "US", "CRYPTO"].map((m) => `
@@ -1161,8 +1166,8 @@
       state.prefs.timezone = document.getElementById("setTz").value;
       state.prefs.mult1 = Math.max(1.2, parseFloat(document.getElementById("setMult1").value) || 2.5);
       state.prefs.mult2 = Math.max(state.prefs.mult1 + 0.5, parseFloat(document.getElementById("setMult2").value) || 5.0);
-      state.prefs.chartHeight = Math.max(180, Math.min(460, parseInt(document.getElementById("setChartH").value, 10) || 255));
-      state.prefs.cardsPerRow = parseInt(document.getElementById("setCols").value, 10) || 2;
+      state.prefs.chartHeight = Math.max(180, Math.min(460, parseInt(document.getElementById("setChartH").value, 10) || 320));
+      state.prefs.cardsPerRow = parseInt(document.getElementById("setCols").value, 10) || 1;
       state.prefs.chartLayout = document.getElementById("setLayout").value;
       state.prefs.chartView = document.getElementById("setView").value;
       state.prefs.stockProxyUrl = document.getElementById("setProxy").value.trim() || window.AlphaKline.DEFAULT_STOCK_PROXY;
@@ -1464,10 +1469,7 @@
     const quickChartTheme = document.getElementById("quickChartThemeBtn");
     if (quickChartTheme) {
       quickChartTheme.onclick = () => {
-        state.prefs.chartTheme = state.prefs.chartTheme === "cream" ? "dark" : "cream";
-        savePrefs();
-        window.AlphaKline.redrawAllVisible(state.prefs);
-        render();
+        toggleChartTheme();
       };
     }
 
@@ -1496,6 +1498,14 @@
     if (aiBtn) aiBtn.onclick = openAiJsonImportModal;
   }
 
+  function toggleChartTheme() {
+    state.prefs.chartTheme = state.prefs.chartTheme === "cream" ? "dark" : "cream";
+    savePrefs();
+    applyThemeAndCSSVars();
+    render();
+    if (document.getElementById("lightboxBackdrop").classList.contains("open")) renderLightbox();
+  }
+
   function bindGlobalEvents() {
     document.getElementById("brandHomeBtn").onclick = () => switchTab("brief");
     document.querySelectorAll(".nav-tab").forEach((b) => {
@@ -1521,9 +1531,7 @@
 
     document.getElementById("settingsBtn").onclick = openSettingsModal;
     document.getElementById("themeToggleBtn").onclick = () => {
-      state.prefs.webTheme = state.prefs.webTheme === "dark" ? "light" : "dark";
-      savePrefs();
-      applyThemeAndCSSVars();
+      toggleChartTheme();
     };
 
     document.getElementById("modalCloseBtn").onclick = closeModal;
