@@ -399,7 +399,6 @@
           <section class="section-block">
             <div class="section-header">
               <h2 class="section-title"><span class="section-kicker">05</span>AI 資金輪動提醒</h2>
-              <a class="btn btn-sm" href="https://wyverner2005.github.io/market-radar/" target="_blank" rel="noopener">完整板塊排名與數據 → Market Radar ↗</a>
             </div>
             <div class="rotation-list">
               ${b.rotation_alerts.map((r) => `
@@ -509,7 +508,6 @@
                             <button class="btn btn-sm ${isFav ? "active" : ""}" data-toggle-fav="${esc(c.id)}">${isFav ? "★ 已加觀察" : "☆ 加入觀察清單"}</button>
                             <button class="btn btn-sm" data-open-lb="${esc(c.id)}">🔍 放大</button>
                             <a class="btn btn-sm" href="${esc(c.links.tradingview)}" target="_blank" rel="noopener">TradingView ↗</a>
-                            <a class="btn btn-sm" href="${esc(c.links.market_radar)}" target="_blank" rel="noopener">Market Radar ↗</a>
                           </div>
                         </div>
 
