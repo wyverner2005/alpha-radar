@@ -510,7 +510,6 @@
                             <button class="btn btn-sm" data-open-lb="${esc(c.id)}">🔍 放大</button>
                             <a class="btn btn-sm" href="${esc(c.links.tradingview)}" target="_blank" rel="noopener">TradingView ↗</a>
                             <a class="btn btn-sm" href="${esc(c.links.market_radar)}" target="_blank" rel="noopener">Market Radar ↗</a>
-                            <a class="btn btn-sm" href="${esc(c.links.rs_scanner)}" target="_blank" rel="noopener">RS Scanner ↗</a>
                           </div>
                         </div>
 
